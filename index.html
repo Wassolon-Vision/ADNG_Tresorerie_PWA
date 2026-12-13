@@ -76,9 +76,10 @@ td button{border:1px solid var(--b);background:var(--c);color:var(--g);border-ra
 .doc .qr{display:flex;align-items:center;gap:12px;margin:10px 12px 0;padding:10px;border:1px dashed #9fb59f;border-radius:10px;background:#f6faf6;-webkit-print-color-adjust:exact;print-color-adjust:exact}.doc .qr svg{flex:0 0 auto;border-radius:6px}.doc .qr div{font-size:11px;color:#333}.doc .qr b{font-size:12px;color:#1b5e20}.doc .qr .tk{font-family:monospace;color:#555}
 .doc .ft b{color:#1b5e20}
 .vf{text-align:center}.vf .vi{font-size:54px;line-height:1;margin-bottom:6px}.vf.ok{border-top:6px solid #2e7d32}.vf.ko{border-top:6px solid #b71c1c}.vf.wa{border-top:6px solid #f9a825}.vf h3{justify-content:center}.vf h3::before{display:none}.vf table{margin-top:8px}.vf td:last-child{text-align:right}
-@media print{.ph,.kg.np{display:none!important}#pf{position:fixed;bottom:0;left:0;right:0;border:0;background:#fff;padding:6px 12px;margin:0}body{padding-bottom:34px}}
+@media print{.kg.np{display:none!important}.ph{display:flex!important;margin:0 0 8px}.ph .pi{display:none}.ph.nop{display:none!important}.pd{display:block!important;font-size:11px;color:#555;margin-top:2px}#pf{position:fixed;bottom:0;left:0;right:0;border:0;background:#fff;padding:6px 12px;margin:0}body{padding-bottom:34px}}
 .vf.ko h3{color:var(--r)}.vf.wa h3{color:#b26a00}.vf.ok h3{color:var(--g)}
 label.btn{display:block;box-sizing:border-box;width:100%;margin:8px 0}
+.ph .pb,.pb{margin-left:auto;flex:0 0 auto;border:1px solid var(--g);background:var(--c);color:var(--g);border-radius:10px;padding:8px 12px;font-weight:bold;font-size:13px;cursor:pointer}.pd{display:none}
 </style></head><body>
 <div id="wm"></div><header><img id="lg" alt="Logo ADNG"><div>Ançar Dine National de Guinée<small id="sub"></small></div></header>
 <nav id="nav"></nav><main id="m"></main><footer id="pf">Toubaka service en collaboration avec <b>Wassolon Vision plus</b></footer>
@@ -311,7 +312,7 @@ function push(){if(!fb||!fbUser||!isN())return;if(!hasData()&&!st.sy)return;clea
 fb.F.setDoc(fb.F.doc(fb.db,'adng','etat'),{data:JSON.stringify(st),t,by:fbUser.uid}).catch(()=>{SY=' · envoi refusé';upSub()})},1200)}
 async function boot(){const f=await fbInit();if(!f)return;f.Au.onAuthStateChanged(f.auth,u=>{if(u&&!fbUser)afterAuth(u)})}
 const syncMsg=()=>fbUser?'Connecté : '+String(fbUser.email||'').replace('@adng.invalid','')+' — mode '+(isN()?'saisie':'lecture')+'.'+SY:'Mode sans connexion : les données restent sur cet appareil.';
-const APP_VER='v17 · 13/12/2026';
+const APP_VER='v18 · 13/12/2026';
 function enLettres(n){n=Math.floor(Math.abs(Number(n)||0));if(n==0)return 'zéro';
 const U=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'],D=['','','vingt','trente','quarante','cinquante','soixante'];
 const c99=(m,fin)=>{if(m<20)return U[m];const d=Math.floor(m/10),r=m%10;if(d<=6)return D[d]+(r==0?'':(r==1?' et un':'-'+U[r]));if(d==7)return 'soixante'+(r==1?' et onze':'-'+U[10+r]);if(d==8)return 'quatre-vingt'+(r==0?(fin?'s':''):'-'+U[r]);return 'quatre-vingt-'+U[10+r]};
@@ -399,7 +400,8 @@ if(k=='dep'){const l=st.D.filter(d=>!d.an);return g(kc('Total dépensé',fmt(dep
 if(k=='bil'){const D=dashData(),f=D.rub[0];return g(kc('Solde en caisse',fmt(D.solde)+' GNF')+(f?kc('Reste à reverser',fmt(f.s)+' GNF',esc(f.r)):''))}
 if(k=='rap'){const D=dashData();return g(kc('Solde disponible en caisse',fmt(D.solde)+' GNF','≈ '+fmt(D.solde/st.p.taux)+' FCFA à ce jour')+kc('Recettes / Dépenses',fmt(D.enc)+' / '+fmt(dep())))}
 return ''}
-function pageHead(k){const p=PAGES[k];return p?`<div class="ph"><div class="pi">${p[0]}</div><div><h2>${p[1]}</h2><p>${typeof p[2]=='function'?p[2]():p[2]}</p></div></div>`+strip(k):''}
+const PBTN='<button class="pb np" onclick="print()">🖨️ Imprimer</button>';
+function pageHead(k){const p=PAGES[k];if(k=='acc')return `<div class="np" style="text-align:right;margin-bottom:6px">${PBTN}</div>`;return p?`<div class="ph${k=='rap'?' nop':''}"><div class="pi">${p[0]}</div><div><h2>${p[1]}</h2><p>${typeof p[2]=='function'?p[2]():p[2]}</p><div class="pd">Édité le ${fd(today())} · Exercice ${exL()} · Solde en caisse : ${fmt(dashData().solde)} GNF</div></div>${PBTN}</div>`+strip(k):''}
 V.sui=()=>{const a=agg();return st.S.map((s,i)=>{if(isS()&&i!=me.si)return '';const att=s[2]*st.p.cotis*moisN(),e=a.s[i].g,ar=Math.max(0,att-e),p=att?e/att:0,np=a.s[i].n,stt=!np?'Aucun paiement':ar?'Arriérés':'À jour',cl=!np?'gr':ar?'rd':'gn',col=!np?'var(--m)':p>=1?'var(--g)':p>=.5?'#f9a825':'var(--r)';
 return `<div class="card sc"><div class="sh"><div><b>${esc(s[1])}</b><div class="note">${mat(i)} · ${s[2]} membres</div></div><span class="chip ${cl}">${stt}</span></div><div class="ht"><i style="width:${Math.min(100,p*100)}%;background:${col}"></i></div><div class="sm"><div><span>Attendu</span><b>${fmt(att)}</b></div><div><span>Encaissé</span><b>${fmt(e)}</b></div><div><span>Arriérés</span><b class="${ar?'bad':'good'}">${fmt(ar)}</b></div></div></div>`}).join('')};
 V.dep=()=>`<div class="card"><h3>Nouvelle dépense</h3><label>Date</label><input type="date" id="dd" value="${today()}"><label>Rubrique</label><select id="dr">${rubr().map(r=>`<option>${esc(r)}</option>`).join('')}</select>
