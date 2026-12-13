@@ -241,7 +241,10 @@ V.rap=()=>{const f=rp.f,to=rp.to,inP=d=>(!f||d>=f)&&(!to||d<=to),Vp=st.V.filter(
 E=O.filter(x=>!x.an).reduce((a,x)=>a+x.e,0),S=O.filter(x=>!x.an).reduce((a,x)=>a+x.s,0),rq=st.Q.map(()=>0),rx=st.N.map(()=>0);
 Vp.forEach(v=>{spl(v).forEach((k,j)=>rq[j]+=k);v.x.forEach((k,j)=>rx[j]+=k)});
 const R=rubr(),enc=rq.concat(rx),dp=R.map(r=>st.D.filter(d=>!d.an&&d.r==r&&inP(d.d||'')).reduce((a,d)=>a+d.m,0));
-const sec=st.S.map((s,i)=>{const per=Vp.filter(v=>v.si==i).reduce((a,v)=>a+tv(v),0),cum=st.V.filter(v=>!v.an&&v.si==i&&(!to||v.d<=to)).reduce((a,v)=>a+v.g,0);return [mat(i),s[1],per,cum,Math.max(0,s[2]*st.p.cotis*st.p.mois-cum)]});
+const nQ=st.Q.length,os=R.map(r=>(st.p.s0r||{})[r]||0),un=(st.p.s0||0)-os.reduce((a,b)=>a+b,0),
+ob=R.map((r,j)=>os[j]+(f?st.V.filter(v=>!v.an&&v.d<f).reduce((a,v)=>a+(j<nQ?spl(v)[j]:v.x[j-nQ]),0)-st.D.filter(d=>!d.an&&d.r==r&&(d.d||'')<f).reduce((a,d)=>a+d.m,0):0)),
+dis=R.map((r,j)=>ob[j]+enc[j]-dp[j]),
+sec=st.S.map((s,i)=>{const per=Vp.filter(v=>v.si==i).reduce((a,v)=>a+tv(v),0),cum=st.V.filter(v=>!v.an&&v.si==i&&(!to||v.d<=to)).reduce((a,v)=>a+v.g,0);return [mat(i),s[1],per,cum,Math.max(0,s[2]*st.p.cotis*st.p.mois-cum)]});
 const sm=a=>a.reduce((x,y)=>x+y,0);
 return `<div class="card np"><h3>Rapport financier de réunion</h3>
 <label>Intitulé de la réunion</label><input value="${esc(rp.t)}" onchange="rp.t=this.value;go('rap')"><label>Date de la réunion</label><input type="date" value="${rp.dt}" onchange="rp.dt=this.value;go('rap')">
@@ -252,7 +255,7 @@ ${st.R.length?`<h3 style="margin-top:12px">Rapports mémorisés</h3>${st.R.map((
 <div class="card"><div style="text-align:center"><img src="${LOGO}" alt="" style="width:70px;border-radius:8px"><h3 style="margin:6px 0 0">ANÇAR DINE NATIONAL DE GUINÉE</h3><b>${esc(rp.t)}</b><br>Réunion du ${fd(rp.dt)} · Période du ${f?fd(f):'début'} au ${to?fd(to):'ce jour'}</div>
 <div style="margin:14px 0 4px;padding:14px;border-radius:12px;background:#1b5e20;color:#fff;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact"><div style="font-size:13px;opacity:.9">Solde disponible en caisse${to?' au '+fd(to):' à ce jour'}</div><div style="font-size:28px;font-weight:bold;margin:4px 0">${fmt(op+E-S)} GNF</div><div style="font-size:13px;opacity:.9">≈ ${fmt((op+E-S)/st.p.taux)} FCFA</div><div style="font-size:12px;margin-top:6px;opacity:.9">${esc(gnfLettres(Math.max(0,op+E-S)))}</div></div>
 <h3>1. Mouvements de caisse</h3><table><tr><td>Solde d’ouverture${f?'':' (ancien solde)'}</td><td>${fmt(op)}</td></tr><tr><td>Recettes de la période</td><td>${fmt(E)}</td></tr><tr><td>Dépenses de la période</td><td>${fmt(S)}</td></tr><tr><td><b>Nouveau solde en caisse</b></td><td><b>${fmt(op+E-S)}</b></td></tr></table>
-<h3>2. Recettes par quota, dépenses par rubrique</h3><div class="w"><table><tr><th>Rubrique</th><th>Recettes</th><th>Dépenses</th><th>Solde</th></tr>${R.map((r,j)=>`<tr><td>${esc(r)}</td><td>${fmt(enc[j])}</td><td>${fmt(dp[j])}</td><td>${fmt(enc[j]-dp[j])}</td></tr>`).join('')}<tr><td><b>TOTAL</b></td><td><b>${fmt(sm(enc))}</b></td><td><b>${fmt(sm(dp))}</b></td><td><b>${fmt(sm(enc)-sm(dp))}</b></td></tr></table></div>
+<h3>2. Part disponible de chaque rubrique</h3><div class="w"><table><tr><th>Rubrique</th><th>${f?'Report':'Ancien solde'}</th><th>Recettes</th><th>Dépenses</th><th>Disponible</th></tr>${R.map((r,j)=>`<tr><td>${esc(r)}</td><td>${fmt(ob[j])}</td><td>${fmt(enc[j])}</td><td>${fmt(dp[j])}</td><td class="${dis[j]<0?'bad':''}"><b>${fmt(dis[j])}</b></td></tr>`).join('')}${un?`<tr><td>Non réparti (caisse générale)</td><td>${fmt(un)}</td><td></td><td></td><td><b>${fmt(un)}</b></td></tr>`:''}<tr><td><b>TOTAL EN CAISSE</b></td><td><b>${fmt(sm(ob)+un)}</b></td><td><b>${fmt(sm(enc))}</b></td><td><b>${fmt(sm(dp))}</b></td><td><b>${fmt(sm(dis)+un)}</b></td></tr></table></div>
 <h3>3. Situation des sections</h3><div class="w"><table><tr><th>Section</th><th>Versé (période)</th><th>Cumul ordinaire</th><th>Arriérés (mois ${st.p.mois})</th></tr>${sec.map(s=>`<tr><td>${s[0]}<br><span class="note">${esc(s[1])}</span></td><td>${fmt(s[2])}</td><td>${fmt(s[3])}</td><td class="${s[4]?'bad':'good'}">${fmt(s[4])}</td></tr>`).join('')}</table></div>
 <h3>4. Opérations de la période</h3><div class="w"><table><tr><th>Date</th><th>Opération</th><th>Entrée</th><th>Sortie</th></tr>${O.map(x=>`<tr ${x.an?'style="opacity:.5;text-decoration:line-through"':''}><td>${fd(x.d)}</td><td style="text-align:left">${esc(x.l)}</td><td>${x.e?fmt(x.e):''}</td><td>${x.s?fmt(x.s):''}</td></tr>`).join('')}</table></div>
 <h3>5. Décisions de la réunion</h3><p>${esc(rp.dec).replace(/\n/g,'<br>')||'………………………………………………………'}</p>
@@ -308,7 +311,7 @@ function push(){if(!fb||!fbUser||!isN())return;if(!hasData()&&!st.sy)return;clea
 fb.F.setDoc(fb.F.doc(fb.db,'adng','etat'),{data:JSON.stringify(st),t,by:fbUser.uid}).catch(()=>{SY=' · envoi refusé';upSub()})},1200)}
 async function boot(){const f=await fbInit();if(!f)return;f.Au.onAuthStateChanged(f.auth,u=>{if(u&&!fbUser)afterAuth(u)})}
 const syncMsg=()=>fbUser?'Connecté : '+String(fbUser.email||'').replace('@adng.invalid','')+' — mode '+(isN()?'saisie':'lecture')+'.'+SY:'Mode sans connexion : les données restent sur cet appareil.';
-const APP_VER='v14 · 13/12/2026';
+const APP_VER='v15 · 13/12/2026';
 function enLettres(n){n=Math.floor(Math.abs(Number(n)||0));if(n==0)return 'zéro';
 const U=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'],D=['','','vingt','trente','quarante','cinquante','soixante'];
 const c99=(m,fin)=>{if(m<20)return U[m];const d=Math.floor(m/10),r=m%10;if(d<=6)return D[d]+(r==0?'':(r==1?' et un':'-'+U[r]));if(d==7)return 'soixante'+(r==1?' et onze':'-'+U[10+r]);if(d==8)return 'quatre-vingt'+(r==0?(fin?'s':''):'-'+U[r]);return 'quatre-vingt-'+U[10+r]};
