@@ -32,6 +32,23 @@ header{display:flex;align-items:center;gap:10px}header img{width:44px;height:44p
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #wm{mix-blend-mode:screen;filter:invert(1)}}
 main{position:relative;z-index:1}
 @media print{header,nav,.np,button,#wm{display:none!important}body{background:#fff}.card{border:0}}
+.hero{background:linear-gradient(135deg,#1b5e20,#2e7d32);color:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.hero small{opacity:.85;font-size:12px;display:block}.hero .big{font-size:30px;font-weight:bold;margin:2px 0;word-break:break-word}.hero .fc{font-size:13px;opacity:.9}
+.hero .mx{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:12px;border-top:1px solid rgba(255,255,255,.25);padding-top:10px}.hero .mx div{font-size:11px;opacity:.95}.hero .mx b{display:block;font-size:14px}
+.kg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.kc{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:10px}.kc span{font-size:12px;color:var(--m);display:block}.kc b{font-size:18px;color:var(--t);word-break:break-word}.kc em{font-style:normal;font-size:11px;color:var(--m);display:block}
+.al{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.55);color:var(--t);border-radius:10px;padding:10px;margin-bottom:12px;font-size:13px}.al div+div{margin-top:4px}
+.hb{margin:10px 0}.hb .hl{display:flex;justify-content:space-between;gap:8px;font-size:13px}.hb .ht{height:9px;background:var(--b);border-radius:5px;overflow:hidden;margin-top:4px}.hb .ht i{display:block;height:100%;border-radius:5px}
+.rg{display:flex;align-items:center;gap:14px}.lg2{display:flex;gap:14px;font-size:12px;color:var(--m);margin-top:6px}.lg2 i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+.doc{background:#fff;color:#111;border:1px solid #cfd8cf;border-radius:10px;overflow:hidden;margin-bottom:12px;position:relative}
+.doc .dh{display:flex;align-items:center;gap:10px;background:#1b5e20;color:#fff;padding:12px;border-bottom:4px solid #b71c1c;-webkit-print-color-adjust:exact;print-color-adjust:exact}.doc .dh img{width:48px;height:48px;border-radius:50%;background:#fff;object-fit:cover}.doc .dh b{font-size:14px;display:block}.doc .dh small{font-size:12px;opacity:.92}.doc .dh .dn{margin-left:auto;text-align:right;font-size:11px}.doc .dh .dn b{font-size:13px}
+.doc .di{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#dfe7df;margin:12px;border:1px solid #dfe7df;border-radius:8px;overflow:hidden}.doc .di div{background:#f6faf6;padding:8px}.doc .di span{display:block;font-size:11px;color:#666}.doc .di b{font-size:14px;color:#111}
+.doc .dt{width:calc(100% - 24px);margin:0 12px}.doc .dt td{padding:6px 2px;border-bottom:1px dashed #ccc;color:#111;font-size:13px}.doc .dt td:last-child{text-align:right}
+.doc .tt{margin:12px;background:#e8f5e9;border:1px solid #1b5e20;border-radius:8px;padding:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}.doc .tt span{font-weight:bold;font-size:13px;color:#111}.doc .tt b{font-size:22px;color:#1b5e20}.doc .tt small{width:100%;text-align:right;color:#555}
+.doc .aw{margin:8px 12px;font-size:12px;color:#444}.doc .aw b{display:block;font-size:15px;color:#111;margin-top:2px}.doc .sg{display:flex;text-align:center;font-size:12px;color:#444;margin:14px 12px 6px;gap:10px}.doc .sg div{flex:1;min-height:76px;border-bottom:1px solid #999}.doc .ft{font-size:10px;color:#888;text-align:center;margin:8px 12px 12px}
+.doc .bad{color:#b71c1c;font-weight:bold}.doc .st{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%) rotate(-25deg);font-size:52px;font-weight:bold;color:rgba(183,28,28,.3);border:6px solid rgba(183,28,28,.3);padding:0 14px;pointer-events:none}
+@media print{.doc{border:0}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) header{background:#1b5e20}}:root[data-theme="dark"] header{background:#1b5e20}
+.doc .dh .dn{white-space:nowrap}.doc .dh>div:nth-child(2){min-width:0}
 </style></head><body>
 <div id="wm"></div><header><img id="lg" alt="Logo ADNG"><div>Ançar Dine National de Guinée<small id="sub"></small></div></header>
 <nav id="nav"></nav><main id="m"></main>
@@ -49,7 +66,7 @@ let me=null;try{const r=localStorage.getItem('adng_role');if(r)me={r:r=='ecritur
 const hp=s=>{let h=5381;for(const c of String(s))h=((h<<5)+h+c.charCodeAt(0))|0;return String(h)};
 const isN=()=>me&&me.r=='nat',isS=()=>me&&me.r=='sec',isL=()=>me&&me.r=='lec',W=()=>isN()||isS();
 const allow=()=>isN()?['acc','pay','rec','jou','sui','bud','dep','bil','rap','par','don']:isS()?['acc','pay','rec','sui','don']:['acc','rec','jou','sui','bud','bil','rap','don'];
-const roleLbl=()=>{lastSY=SY;return SY};
+const roleLbl=()=>{lastSY=tag()+SY;return lastSY};
 function setup(){cur='';$('#nav').innerHTML='';$('#sub').textContent='Choix du profil';
 $('#m').innerHTML=`<div class="card"><h3>Qui utilise cet appareil ?</h3><label>Profil</label><select id="sr" oninput="swR()"><option value="nat">Admin national (tout, fusion des fichiers)</option><option value="sec">Admin de section (saisie de sa section)</option><option value="lec">Lecteur (consultation seulement)</option></select>
 <div id="ss" style="display:none"><label>Section</label><select id="si">${st.S.map((s,i)=>`<option value="${i}">${mat(i)} — ${esc(s[1])}</option>`).join('')}</select></div>
@@ -79,13 +96,7 @@ let cur='acc',selRec=0;
 function go(k){if(!me)return loginScreen();if(!allow().includes(k))k='acc';cur=k;$('#nav').innerHTML=tabs.filter(t=>allow().includes(t[0])).map(t=>`<button class="${t[0]==k?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');
 $('#sub').textContent=`Exercice ${st.p.exo} · GNF · 1 FCFA = ${st.p.taux} GNF`+(window.OFF||'');$('#sub').textContent+=roleLbl();$('#m').innerHTML=V[k]();scrollTo(0,0)}
 const V={};
-V.acc=()=>{const a=agg(),bud=tot()*eff()*12,enc=a.q.reduce((x,y)=>x+y,0),nx=a.x.reduce((x,y)=>x+y,0),d=dep();
-return `<div style="text-align:center;margin:4px 0 12px"><img src="${LOGO}" alt="Logo ADNG" style="width:130px;height:auto;border-radius:12px"><div style="font-weight:bold;color:var(--g);margin-top:6px">Ançar Dine National de Guinée</div></div><div class="card"><div class="k"><div><span>Effectif total</span><b>${fmt(eff())}</b></div><div><span>Budget annuel prévu</span><b>${fmt(bud)}</b></div>
-<div><span>Encaissé ordinaire</span><b>${fmt(enc)}</b></div><div><span>Taux de réalisation</span><b>${bud?(enc/bud*100).toFixed(1):0} %</b></div>
-<div><span>Non ordinaire encaissé</span><b>${fmt(nx)}</b></div><div><span>Dépenses</span><b>${fmt(d)}</b></div>
-<div><span>Solde disponible en caisse</span><b>${fmt((st.p.s0||0)+enc+nx-d)}</b></div><div><span>Reçus émis</span><b>${st.V.filter(v=>!v.an).length}</b></div></div></div>
-<button class="btn" onclick="go('pay')">Nouveau paiement</button><button class="btn s" onclick="go('dep')">Nouvelle dépense</button>
-<p class="note">${bkMsg()}</p>`};
+
 V.pay=()=>`<div class="card"><h3>Paiement d’une section</h3>
 <label>Matricule</label><select id="ms" oninput="prev()">${st.S.map((s,i)=>(isS()&&i!=me.si)?'':`<option value="${i}">${mat(i)} — ${esc(s[1])}</option>`).join('')}</select>
 <label>Date</label><input type="date" id="dt" value="${today()}">
@@ -107,17 +118,9 @@ if(g>0&&st.V.some(w=>!w.an&&w.si==v.si&&w.mo==v.mo&&w.g>0)&&!confirm('Un verseme
 function recuLines(v){const L=[['Date : '+fd(v.d)],['Section : '+st.S[v.si][1]],['Matricule : '+mat(v.si)],['Mois : '+v.mo+' · '+v.mode],['---']];
 spl(v).forEach((k,j)=>{if(k)L.push([st.Q[j][0],fmt(k)])});v.x.forEach((k,j)=>{if(k)L.push([st.N[j]+' (non ord.)',fmt(k)])});
 const T=v.g+xs(v);L.push(['---']);L.push(['TOTAL VERSÉ (GNF)',fmt(T),1]);L.push(['Équivalent FCFA',fmt(T/st.p.taux)]);if(v.ob)L.push(['Obs. : '+v.ob]);return L}
-function showRecu(id){const v=st.V.find(x=>x.id==id);cur='rec';$('#m').innerHTML=`<div class="card"><div style="text-align:center"><img src="${LOGO}" alt="" style="width:70px;border-radius:8px"></div><h3>Reçu ${rid(v)}</h3>${v.an?`<p class="bad">REÇU ANNULÉ le ${fd(v.an.d)} — ${esc(v.an.m)}</p>`:''}<table>${recuLines(v).map(l=>l[0]=='---'?'<tr><td colspan=2><hr></td></tr>':`<tr><td ${l[2]?'class="good"':''}>${esc(l[0])}</td><td>${l[1]||''}</td></tr>`).join('')}</table></div>
+function showRecu(id){const v=st.V.find(x=>x.id==id);cur='rec';$('#m').innerHTML=docHtml(recuDoc(v))+`
 <button class="btn" onclick="shareRecu(${id})">Partager en image (WhatsApp)</button><button class="btn s np" onclick="print()">Imprimer le reçu</button>${isL()?'':v.an?`<button class="btn s" onclick="retV(${id})">Rétablir ce reçu</button>`:`<button class="btn d" onclick="annulV(${id})">Annuler ce paiement / reçu</button>`}<button class="btn s" onclick="go('rec')">Retour aux reçus</button>`}
-function shareRecu(id){const v=st.V.find(x=>x.id==id),L=recuLines(v),c=document.createElement('canvas'),W=640,H=175+L.length*32+60;c.width=W;c.height=H;const x=c.getContext('2d');
-x.fillStyle='#fff';x.fillRect(0,0,W,H);if(LG.complete&&LG.width){x.globalAlpha=.08;const w=340,h=w*LG.height/LG.width;x.drawImage(LG,W/2-w/2,H/2-h/2,w,h);x.globalAlpha=1}x.fillStyle='#1b5e20';x.fillRect(0,0,W,90);if(LG.complete&&LG.width){x.fillStyle='#fff';x.beginPath();x.arc(48,45,34,0,7);x.fill();x.save();x.beginPath();x.arc(48,45,32,0,7);x.clip();x.drawImage(LG,16,13,64,64*LG.height/LG.width);x.restore()}x.fillStyle='#fff';x.font='bold 21px Arial';x.fillText('ANÇAR DINE NATIONAL DE GUINÉE',96,40);x.font='16px Arial';x.fillText('Reçu de paiement des quotas — '+rid(v),96,68);
-let y=135;L.forEach(l=>{if(l[0]=='---'){x.strokeStyle='#999';x.beginPath();x.moveTo(20,y-14);x.lineTo(W-20,y-14);x.stroke();return}
-x.fillStyle='#111';x.font=(l[2]?'bold ':'')+'17px Arial';x.fillText(l[0],20,y);if(l[1]){x.textAlign='right';x.fillText(l[1],W-20,y);x.textAlign='left'}y+=32});
-x.fillStyle='#666';x.font='13px Arial';x.fillText('Le Trésorier : ____________________',20,H-20);
-if(v.an){x.save();x.translate(W/2,H/2);x.rotate(-.5);x.fillStyle='rgba(183,28,28,.35)';x.font='bold 90px Arial';x.textAlign='center';x.fillText('ANNULÉ',0,0);x.restore()}
-c.toBlob(async b=>{const f=new File([b],rid(v)+'.png',{type:'image/png'});
-try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:rid(v)});return}}catch(e){if(e.name=='AbortError')return}
-dl(b,rid(v)+'.png')})}
+function shareRecu(id){const v=st.V.find(x=>x.id==id);shareCanvas(docCanvas(recuDoc(v)),rid(v),rid(v))}
 function dl(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 V.rec=()=>{if(isS())selRec=me.si;const l=st.V.map(v=>v).filter(v=>v.si==selRec).reverse();
 return `<div class="card"><h3>Historique des reçus</h3><select oninput="selRec=+this.value;go('rec')">${st.S.map((s,i)=>(isS()&&i!=me.si)?'':`<option value="${i}" ${i==selRec?'selected':''}>${mat(i)} — ${esc(s[1])}</option>`).join('')}</select>
@@ -134,8 +137,8 @@ ${st.Q.map((q,j)=>{const an=q[1]*E*12;return `<tr><td>${esc(q[0])}</td><td>${fmt
 V.dep=()=>`<div class="card"><h3>Nouvelle dépense</h3><label>Date</label><input type="date" id="dd" value="${today()}"><label>Rubrique</label><select id="dr">${rubr().map(r=>`<option>${esc(r)}</option>`).join('')}</select>
 <label>Libellé</label><input id="dl"><label>Bénéficiaire</label><input id="db"><label>Montant (GNF)</label><input id="dm" inputmode="numeric"><label>N° pièce</label><input id="dp">
 <button class="btn" onclick="saveDep()">Enregistrer la dépense</button></div>
-<div class="card"><h3>Dépenses (${fmt(dep())} GNF)</h3><div class="w"><table>${st.D.slice().reverse().map((d,i)=>`<tr ${d.an?'style="opacity:.55;text-decoration:line-through"':''}><td>${fd(d.d)}<br><span class="note">${esc(d.r)} — ${esc(d.l)}${d.an?' — ANNULÉE : '+esc(d.an.m):''}</span></td><td>${fmt(d.m)}</td><td>${d.an?`<button onclick="retD(${st.D.indexOf(d)})">Rétablir</button>`:`<button onclick="annulD(${st.D.indexOf(d)})">Annuler</button>`} <button onclick="delOp('d',${st.D.indexOf(d)})">Supprimer</button></td></tr>`).join('')}</table></div></div>`;
-function saveDep(){if(!isN())return;const m=num('dm');if(!m)return alert('Saisissez un montant.');st.D.push({d:$('#dd').value,r:$('#dr').value,l:$('#dl').value,b:$('#db').value,m,pj:$('#dp').value});save();go('dep')}
+<div class="card"><h3>Dépenses (${fmt(dep())} GNF)</h3><div class="w"><table>${st.D.slice().reverse().map((d,i)=>`<tr ${d.an?'style="opacity:.55;text-decoration:line-through"':''}><td>${fd(d.d)}<br><span class="note">${d.u?esc(d.u)+' · ':''}${esc(d.r)} — ${esc(d.l)}${d.an?' — ANNULÉE : '+esc(d.an.m):''}</span></td><td>${fmt(d.m)}</td><td><button onclick="showBon(${st.D.indexOf(d)})">Bon</button> ${d.an?`<button onclick="retD(${st.D.indexOf(d)})">Rétablir</button>`:`<button onclick="annulD(${st.D.indexOf(d)})">Annuler</button>`} <button onclick="delOp('d',${st.D.indexOf(d)})">Supprimer</button></td></tr>`).join('')}</table></div></div>`;
+function saveDep(){if(!isN())return;const m=num('dm');if(!m)return alert('Saisissez un montant.');st.D.push({d:$('#dd').value,r:$('#dr').value,l:$('#dl').value,b:$('#db').value,m,pj:$('#dp').value,u:newDU()});save();showBon(st.D.length-1)}
 function delD(i){if(confirm('Supprimer cette dépense ?')){st.D.splice(i,1);save();go('dep')}}
 V.bil=()=>{const a=agg(),R=rubr(),enc=R.map((r,j)=>j<st.Q.length?a.q[j]:a.x[j-st.Q.length]),sp=R.map(r=>st.D.filter(d=>d.r==r&&!d.an).reduce((x,d)=>x+d.m,0)),os=R.map(r=>(st.p.s0r||{})[r]||0),un=(st.p.s0||0)-os.reduce((x,y)=>x+y,0);
 return `<div class="card"><h3>Bilan par rubrique (GNF)</h3><div class="w"><table><tr><th>Rubrique</th><th>Ancien solde</th><th>Encaissé</th><th>Dépensé</th><th>Solde</th></tr>
@@ -163,7 +166,7 @@ function sv(){const p=st.p;p.taux=parseFloat($('#pt').value)||15;p.cotis=parseFl
 st.S.forEach((s,i)=>s[2]=parseInt($('#se'+i).value)||0);st.Q.forEach((q,j)=>{rn(q,0,'qn'+j);q[1]=parseFloat($('#qp'+j).value)||0});st.N.forEach((n,j)=>rn(st.N,j,'nn'+j));save();
 }
 function savePar(){const oc=st.p.cotis;sv();if(oc!=st.p.cotis&&tot()==oc){rebal(-1);save()}if(tot()!=st.p.cotis)alert('Attention : la somme des parts ('+fmt(tot())+') diffère de la cotisation ('+fmt(st.p.cotis)+').');go('par')}
-V.don=()=>`<div class="card"><h3>Synchronisation</h3><p class="note">${syncMsg()}</p>${fbUser?`<button class="btn s" onclick="doLogout()">Se déconnecter</button>`:`<button class="btn s" onclick="doLogout()">Aller à l’écran de connexion</button>`}<h3 style="margin-top:14px">Échange de fichiers</h3>
+V.don=()=>`<div class="card"><h3>Synchronisation</h3><p class="note">${syncMsg()}</p><p class="note">Version de l’application : ${APP_VER}</p>${fbUser?`<button class="btn s" onclick="doLogout()">Se déconnecter</button>`:`<button class="btn s" onclick="doLogout()">Aller à l’écran de connexion</button>`}<button class="btn s" onclick="expSafe()">Télécharger la copie de sécurité automatique</button><h3 style="margin-top:14px">Échange de fichiers</h3>
 ${isN()?`<button class="btn" onclick="expJ()">Exporter la sauvegarde complète (.json) — à conserver en lieu sûr</button><button class="btn s" onclick="expC()">Exporter le journal (.csv) pour Excel</button><label>Restaurer une sauvegarde (remplace les données de cet appareil)</label><input type="file" accept=".json,application/json" onchange="impJ(this)">`:''}
 ${isS()?`<button class="btn" onclick="expSec()">Exporter mes paiements (.json) — à envoyer à l’admin national</button><label>Recevoir la configuration (sauvegarde de l’admin national)</label><input type="file" accept=".json,application/json" onchange="impJ(this)">`:''}
 ${isL()?`<p class="note">Les données se mettent à jour toutes seules quand l’appareil a internet.</p>`:''}
@@ -238,7 +241,7 @@ const sum=a=>a.reduce((x,y)=>x+y,0);
 function upd(){if(document.getElementById('upd'))return;const b=document.createElement('div');b.id='upd';b.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:9;background:#1b5e20;color:#fff;padding:12px;border-radius:10px;text-align:center';b.innerHTML='Nouvelle version disponible <button style="margin-left:8px;padding:6px 10px" onclick="location.reload()">Mettre à jour</button>';document.body.appendChild(b)}
 const R_s0=()=>Object.keys(st.p.s0r||{}).filter(k=>rubr().includes(k)).map(k=>st.p.s0r[k]);
 
-function migr(){const p=st.p;if(!p.rep){p.rep=[];const o=p.s0r||{};let t=0;Object.keys(o).forEach(k=>{if(o[k]){p.rep.push({m:o[k],r:k,d:p.s0d||'',n:p.s0n||''});t+=o[k]}});if((p.s0||0)-t>0)p.rep.push({m:p.s0-t,r:'',d:p.s0d||'',n:p.s0n||''})}calcRep()}
+function migr(){const p=st.p;if(!p.rep){p.rep=[];const o=p.s0r||{};let t=0;Object.keys(o).forEach(k=>{if(o[k]){p.rep.push({m:o[k],r:k,d:p.s0d||'',n:p.s0n||''});t+=o[k]}});if((p.s0||0)-t>0)p.rep.push({m:p.s0-t,r:'',d:p.s0d||'',n:p.s0n||''})}calcRep();migrD()}
 function calcRep(){const p=st.p;p.s0=0;p.s0r={};p.rep.forEach(e=>{p.s0+=e.m;if(e.r)p.s0r[e.r]=(p.s0r[e.r]||0)+e.m})}
 function addRep(){if(!isN())return;sv();const m=parseFloat($('#rm').value)||0;if(m<=0)return alert('Saisissez un montant supérieur à 0.');st.p.rep.push({m,r:$('#rr').value,d:$('#rd').value,n:$('#rn2').value.trim()});calcRep();save();go('par')}
 function delRep(i){if(!isN()||!confirm('Supprimer cette ligne d’ancien solde ?'))return;sv();st.p.rep.splice(i,1);calcRep();save();go('par')}
@@ -252,12 +255,16 @@ async function shareLink(){const u=appUrl();try{if(navigator.share){await naviga
 async function shareBackup(){const b=new Blob([JSON.stringify(st)],{type:'application/json'}),n='ADNG_sauvegarde_'+today()+'.json',f=new File([b],n,{type:'application/json'});bk();try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:n});return}}catch(e){if(e.name=='AbortError')return}dl(b,n)}
 async function saveApp(){try{const r=await fetch(appUrl());dl(await r.blob(),'index.html')}catch(e){alert('Copie impossible : ouvrez d’abord l’application avec internet.')}}
 
+const hasData=()=>st.V.length+st.D.length+(st.p.rep||[]).length>0;
+const tag=()=>fbUser&&me?' · '+(isN()?'SAISIE':'LECTURE'):'';
+function safeSave(why){try{if(!hasData())return;let a=[];try{a=JSON.parse(localStorage.getItem('adng_safe')||'[]')}catch(e){}a.unshift({t:Date.now(),why,data:JSON.stringify(st)});a=a.slice(0,3);localStorage.setItem('adng_safe',JSON.stringify(a))}catch(e){}}
+function expSafe(){let a=[];try{a=JSON.parse(localStorage.getItem('adng_safe')||'[]')}catch(e){}if(!a.length)return alert('Aucune copie de sécurité sur cet appareil.');const s=a[0];dl(new Blob([s.data],{type:'application/json'}),'ADNG_copie_securite_'+new Date(s.t).toISOString().slice(0,10)+'.json');alert('Copie du '+new Date(s.t).toLocaleString('fr-FR')+' ('+s.why+') téléchargée. Elle peut être rechargée par Données > Restaurer.')}
 const FB={apiKey:"AIzaSyCRssV9GvsbS428YwoNeJMSemMuL9_7vHA",authDomain:"adng-tresorerie.firebaseapp.com",projectId:"adng-tresorerie",storageBucket:"adng-tresorerie.firebasestorage.app",messagingSenderId:"1033479776793",appId:"1:1033479776793:web:21488951a156b4e9995888"};
 const GS='https://www.gstatic.com/firebasejs/10.14.1/';
 let fb=null,fbUser=null,pushT=null,unsub=null,SY='',lastSY='';
 async function fbInit(){if(fb)return fb;try{const A=await import(GS+'firebase-app.js'),Au=await import(GS+'firebase-auth.js'),F=await import(GS+'firebase-firestore.js');
 const app=A.initializeApp(FB),auth=Au.getAuth(app),db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})});fb={A,Au,F,app,auth,db};return fb}catch(e){SY=' · synchro indisponible';return null}}
-function upSub(){const e=$('#sub');if(!e||!me)return;const t=e.textContent;e.textContent=(lastSY&&t.endsWith(lastSY)?t.slice(0,-lastSY.length):t)+SY;lastSY=SY}
+function upSub(){const e=$('#sub');if(!e||!me)return;const t=e.textContent;const X=tag()+SY;e.textContent=(lastSY&&t.endsWith(lastSY)?t.slice(0,-lastSY.length):t)+X;lastSY=X}
 function loginScreen(){cur='';$('#nav').innerHTML='';$('#sub').textContent='Connexion';$('#m').innerHTML=`<div class="card"><h3>Connexion</h3><label>Identifiant</label><input id="li" autocapitalize="none" autocomplete="username"><label>Mot de passe</label><input id="lp" type="password" autocomplete="current-password"><button class="btn" onclick="doLogin()">Se connecter</button><button class="btn s" onclick="goLocal()">Continuer sans connexion (données sur cet appareil seulement)</button><p class="note">Première connexion : internet nécessaire. Ensuite, l’application fonctionne hors ligne.</p></div>`}
 function goLocal(){try{localStorage.setItem('adng_loc','1')}catch(e){}me={r:'nat',si:0,p:''};go('acc')}
 async function doLogin(){const id=$('#li').value.trim().toLowerCase(),pw=$('#lp').value;if(!id||!pw)return alert('Saisissez l’identifiant et le mot de passe.');
@@ -267,16 +274,93 @@ async function afterAuth(u){fbUser=u;let role='';try{const d=await fb.F.getDoc(f
 if(role!='ecriture'&&role!='lecture'){alert('Ce compte n’a pas de rôle valide : contactez la personne qui gère le projet.');return}
 try{localStorage.setItem('adng_role',role);localStorage.removeItem('adng_loc')}catch(e){}me={r:role=='ecriture'?'nat':'lec',si:0,p:''};startSync();go(cur&&cur!='pay'?cur:'acc')}
 async function doLogout(){if(!confirm('Se déconnecter de cet appareil ?'))return;try{if(unsub)unsub();if(fb)await fb.Au.signOut(fb.auth)}catch(e){}try{localStorage.removeItem('adng_role');localStorage.removeItem('adng_loc')}catch(e){}fbUser=null;me=null;SY='';go('acc')}
-function applyRemote(sv){const d=JSON.parse(sv.data);if(!d.S||!d.Q||!d.V)return;st=d;if(!st.R)st.R=[];migr();st.sy=sv.t;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}go(cur&&me?cur:'acc')}
+function applyRemote(sv){const d=JSON.parse(sv.data);if(!d.S||!d.Q||!d.V)return;safeSave('avant chargement des données du serveur');st=d;if(!st.R)st.R=[];migr();st.sy=sv.t;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}go(cur&&me?cur:'acc')}
 function startSync(){if(!fb||!fbUser||unsub)return;const F=fb.F,ref=F.doc(fb.db,'adng','etat');
-if(isN()){F.getDoc(ref).then(s=>{if(!s.exists()){push();return}const sv=s.data();const vide=(st.V.length+st.D.length+(st.p.rep||[]).length)==0&&!st.sy;
-if(sv.t!==st.sy){if(vide||confirm('Le serveur contient des données différentes de cet appareil. OK = charger celles du serveur (recommandé). Annuler = écraser le serveur avec les données de cet appareil.'))applyRemote(sv);else push()}}).catch(()=>{});
+if(isN()){F.getDoc(ref).then(s=>{if(!s.exists()){push();return}const sv=s.data();const vide=!hasData()&&!st.sy;
+if(sv.t!==st.sy){if(vide||confirm('Le serveur contient des données différentes de cet appareil. OK = charger celles du serveur (une copie de sécurité de cet appareil est conservée). Annuler = écraser le serveur avec les données de cet appareil.'))applyRemote(sv);else push()}}).catch(()=>{});
 unsub=F.onSnapshot(ref,{includeMetadataChanges:true},s=>{SY=s.metadata.hasPendingWrites?' · envoi en attente':(s.metadata.fromCache?' · hors ligne':' · synchro ✓');upSub()},()=>{SY=' · accès refusé';upSub()})}
-else{unsub=F.onSnapshot(ref,{includeMetadataChanges:true},s=>{if(s.exists()&&s.data().t!==st.sy)applyRemote(s.data());SY=s.metadata.fromCache?' · données en cache':' · à jour ✓';upSub()},()=>{SY=' · accès refusé';upSub()})}}
-function push(){if(!fb||!fbUser||!isN())return;clearTimeout(pushT);pushT=setTimeout(()=>{const t=Date.now();st.sy=t;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+else{unsub=F.onSnapshot(ref,{includeMetadataChanges:true},s=>{let blk=false;if(s.exists()&&s.data().t!==st.sy){if(!st.sy&&hasData())blk=true;else applyRemote(s.data())}SY=blk?' · données locales non envoyées : connectez-vous en saisie':(s.metadata.fromCache?' · données en cache':' · à jour ✓');upSub()},()=>{SY=' · accès refusé';upSub()})}}
+function push(){if(!fb||!fbUser||!isN())return;if(!hasData()&&!st.sy)return;clearTimeout(pushT);pushT=setTimeout(()=>{const t=Date.now();st.sy=t;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
 fb.F.setDoc(fb.F.doc(fb.db,'adng','etat'),{data:JSON.stringify(st),t,by:fbUser.uid}).catch(()=>{SY=' · envoi refusé';upSub()})},1200)}
 async function boot(){const f=await fbInit();if(!f)return;f.Au.onAuthStateChanged(f.auth,u=>{if(u&&!fbUser)afterAuth(u)})}
-const syncMsg=()=>fbUser?'Connecté en mode '+(isN()?'saisie':'lecture')+'.'+SY:'Mode sans connexion : les données restent sur cet appareil.';
+const syncMsg=()=>fbUser?'Connecté : '+String(fbUser.email||'').replace('@adng.invalid','')+' — mode '+(isN()?'saisie':'lecture')+'.'+SY:'Mode sans connexion : les données restent sur cet appareil.';
+const APP_VER='v12 · 13/12/2026';
+function enLettres(n){n=Math.floor(Math.abs(Number(n)||0));if(n==0)return 'zéro';
+const U=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'],D=['','','vingt','trente','quarante','cinquante','soixante'];
+const c99=(m,fin)=>{if(m<20)return U[m];const d=Math.floor(m/10),r=m%10;if(d<=6)return D[d]+(r==0?'':(r==1?' et un':'-'+U[r]));if(d==7)return 'soixante'+(r==1?' et onze':'-'+U[10+r]);if(d==8)return 'quatre-vingt'+(r==0?(fin?'s':''):'-'+U[r]);return 'quatre-vingt-'+U[10+r]};
+const c999=(m,fin)=>{const c=Math.floor(m/100),r=m%100;if(c==0)return c99(r,fin);let s=c==1?'cent':U[c]+' cent'+(r==0&&fin?'s':'');if(r>0)s+=' '+c99(r,fin);return s};
+const mil=Math.floor(n/1e9),mio=Math.floor((n%1e9)/1e6),k=Math.floor((n%1e6)/1e3),r=n%1e3,P=[];
+if(mil)P.push(c999(mil,true)+' milliard'+(mil>1?'s':''));if(mio)P.push(c999(mio,true)+' million'+(mio>1?'s':''));if(k)P.push(k==1?'mille':c999(k,false)+' mille');if(r)P.push(c999(r,true));return P.join(' ')}
+function gnfLettres(n){const s=enLettres(n);return s.charAt(0).toUpperCase()+s.slice(1)+(Math.floor(Math.abs(n||0))>=2?' francs guinéens':' franc guinéen')}
+function newDU(){const p='BS-'+st.p.exo+'-';let n=0;st.D.forEach(d=>{const m=/^BS-\d+-(\d+)$/.exec(d.u||'');if(m)n=Math.max(n,+m[1])});return p+String(n+1).padStart(4,'0')}
+function migrD(){(st.D||[]).forEach(d=>{if(!d.u)d.u=newDU()})}
+function dashData(){const a=agg(),R=rubr(),nq=st.Q.length,enc=a.q.reduce((x,y)=>x+y,0),nx=a.x.reduce((x,y)=>x+y,0),d=dep(),s0=st.p.s0||0,solde=s0+enc+nx-d;
+const rub=R.map((r,j)=>{const e=j<nq?a.q[j]:a.x[j-nq],sp=st.D.filter(x=>x.r==r&&!x.an).reduce((s,x)=>s+x.m,0),os=(st.p.s0r||{})[r]||0;return {r,e,sp,os,s:os+e-sp}});
+const sec=st.S.map((s,i)=>{const at=s[2]*st.p.cotis*st.p.mois,g=a.s[i].g;return {n:s[1],eff:s[2],at,g,p:at?g/at:0,np:a.s[i].n}});
+const mE=Array(12).fill(0),mD=Array(12).fill(0);
+st.V.filter(v=>!v.an).forEach(v=>{const k=MOIS.indexOf(v.mo);if(k>=0)mE[k]+=tv(v)});
+st.D.filter(x=>!x.an&&String(x.d||'').slice(0,4)==String(st.p.exo)).forEach(x=>{const k=parseInt(String(x.d).slice(5,7))-1;if(k>=0&&k<12)mD[k]+=x.m});
+return {enc,nx,d,s0,solde,bud:tot()*eff()*12,att:eff()*st.p.cotis*st.p.mois,rub,sec,mE,mD,aut:solde-rub.reduce((s,r)=>s+r.s,0)}}
+V.acc=()=>{const D=dashData(),enc=D.enc,tx=D.bud?enc/D.bud:0,nPay=st.V.filter(v=>!v.an).length,neg=D.rub.filter(r=>r.s<0),late=D.sec.filter(s=>s.at>0&&s.g<s.at).length,al=[];
+if(D.solde<0)al.push('Le solde de caisse est négatif.');neg.forEach(r=>al.push('Solde négatif pour « '+r.r+' » : '+fmt(r.s)+' GNF'));
+if(!nPay)al.push('Aucun paiement de cotisation enregistré pour le moment.');else if(late)al.push(late+' section(s) en retard par rapport au budget attendu à ce jour.');
+const C=2*Math.PI*34,ring=`<svg width="88" height="88" viewBox="0 0 88 88" role="img" aria-label="Taux de réalisation"><circle cx="44" cy="44" r="34" fill="none" stroke-width="10" style="stroke:var(--b)"/>${tx>0?`<circle cx="44" cy="44" r="34" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(Math.min(1,tx)*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 44 44)" style="stroke:var(--g)"/>`:''}<text x="44" y="49" text-anchor="middle" style="font-size:16px;font-weight:bold;fill:var(--t)">${(tx*100).toFixed(0)} %</text></svg>`;
+const secH=D.sec.map(s=>{const c=!s.np?'var(--m)':s.p>=1?'var(--g)':s.p>=.5?'#f9a825':'var(--r)';return `<div class="hb"><div class="hl"><span>${esc(s.n)} <span class="note">· ${s.eff} membres</span></span><b>${s.np?(s.p*100).toFixed(0)+' %':'—'}</b></div><div class="ht"><i style="width:${Math.min(100,s.p*100)}%;background:${c}"></i></div><div class="note">Versé ${fmt(s.g)} sur ${fmt(s.at)} attendus</div></div>`}).join('');
+const dr=D.rub.filter(r=>r.sp>0).sort((a,b)=>b.sp-a.sp),mx=dr.length?dr[0].sp:1;
+const drH=dr.length?dr.map(r=>`<div class="hb"><div class="hl"><span>${esc(r.r)}</span><b>${fmt(r.sp)}</b></div><div class="ht"><i style="width:${r.sp/mx*100}%;background:var(--r)"></i></div><div class="note">${D.d?(r.sp/D.d*100).toFixed(1):0} % des dépenses</div></div>`).join(''):'<p class="note">Aucune dépense enregistrée.</p>';
+const sr=D.rub.filter(r=>r.os||r.e||r.sp),srH=`<table>${sr.map(r=>`<tr><td>${esc(r.r)}</td><td class="${r.s<0?'bad':''}">${fmt(r.s)}</td></tr>`).join('')}${D.aut?`<tr><td>Non réparti (caisse générale)</td><td>${fmt(D.aut)}</td></tr>`:''}<tr><td><b>SOLDE EN CAISSE</b></td><td class="${D.solde<0?'bad':'good'}"><b>${fmt(D.solde)}</b></td></tr></table>`;
+const m2=Math.max(1,...D.mE,...D.mD),any=D.mE.some(x=>x)||D.mD.some(x=>x);
+const bars=D.mE.map((e,i)=>{const x0=8+i*27.5,h1=e/m2*92,h2=D.mD[i]/m2*92;return `<rect x="${x0}" y="${108-h1}" width="10" height="${h1}" rx="2" style="fill:var(--g)"/><rect x="${x0+11}" y="${108-h2}" width="10" height="${h2}" rx="2" style="fill:var(--r)"/><text x="${x0+10.5}" y="124" text-anchor="middle" style="font-size:9px;fill:var(--m)">${MOIS[i][0]}</text>`}).join('');
+const chart=any?`<svg viewBox="0 0 340 132" width="100%" role="img" aria-label="Encaissé et dépenses par mois"><line x1="4" y1="108.5" x2="336" y2="108.5" style="stroke:var(--b)"/>${bars}</svg><div class="lg2"><span><i style="background:var(--g)"></i>Encaissé</span><span><i style="background:var(--r)"></i>Dépenses</span><span>Plus haut : ${fmt(m2)}</span></div>`:'<p class="note">Aucun mouvement à afficher pour le moment.</p>';
+const ops=allOps().filter(x=>!x.an).slice(-5).reverse(),opH=ops.length?ops.map(x=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--b);font-size:13px"><span>${x.d?fd(x.d):''}<br><span class="note">${esc(String(x.l).slice(0,64))}</span></span><b class="${x.e?'good':'bad'}" style="white-space:nowrap">${x.e?'+':'−'} ${fmt(x.e||x.s)}</b></div>`).join(''):'<p class="note">Aucune opération.</p>';
+return `<div style="display:flex;align-items:center;gap:10px;margin:2px 0 12px"><img src="${LOGO}" alt="Logo ADNG" style="width:52px;height:52px;border-radius:50%;object-fit:cover;background:#fff"><div><div style="font-weight:bold;color:var(--g)">Tableau de bord</div><div class="note">Exercice ${st.p.exo} · à jour au ${fd(today())}</div></div></div>
+<div class="hero"><small>Solde disponible en caisse</small><div class="big">${fmt(D.solde)} GNF</div><div class="fc">≈ ${fmt(D.solde/st.p.taux)} FCFA</div><div class="mx"><div>Ancien solde<b>${fmt(D.s0)}</b></div><div>+ Encaissé<b>${fmt(enc+D.nx)}</b></div><div>− Dépenses<b>${fmt(D.d)}</b></div></div></div>
+${al.length?`<div class="al">${al.map(x=>'<div>⚠ '+esc(x)+'</div>').join('')}</div>`:''}
+<div class="card"><div class="rg">${ring}<div><b>Réalisation du budget annuel</b><div class="note">Budget prévu : ${fmt(D.bud)} GNF<br>Encaissé ordinaire : ${fmt(enc)} GNF</div></div></div></div>
+<div class="kg"><div class="kc"><span>Reste à encaisser (à ce jour)</span><b>${fmt(Math.max(0,D.att-enc))}</b><em>sur ${fmt(D.att)} attendus</em></div><div class="kc"><span>Non ordinaire encaissé</span><b>${fmt(D.nx)}</b><em>cas sociaux, zikiri, etc.</em></div><div class="kc"><span>Effectif total</span><b>${fmt(eff())}</b><em>${st.S.length} sections</em></div><div class="kc"><span>Reçus émis</span><b>${nPay}</b><em>${st.D.filter(d=>!d.an).length} dépense(s)</em></div></div>
+<div class="card"><h3>Encaissé par section</h3>${secH}</div>
+<div class="card"><h3>Dépenses par rubrique</h3>${drH}</div>
+<div class="card"><h3>Solde par rubrique (GNF)</h3>${srH}</div>
+<div class="card"><h3>Mouvements par mois (${st.p.exo})</h3>${chart}</div>
+<div class="card"><h3>Dernières opérations</h3>${opH}</div>
+${W()?`<button class="btn" onclick="go('pay')">Nouveau paiement</button>`:''}${isN()?`<button class="btn s" onclick="go('dep')">Nouvelle dépense</button>`:''}<button class="btn s np" onclick="print()">Imprimer le tableau de bord</button>
+<p class="note">${bkMsg()}<br>Version de l’application : ${APP_VER}</p>`};
+function docHtml(o){const rows=(o.lines||[]).map(l=>`<tr><td>${esc(l[0])}</td><td>${esc(l[1])}</td></tr>`).join(''),blocks=(o.blocks||[]).map(b=>`<div class="aw"><span style="font-size:11px;color:#666">${esc(b[0])}</span><b>${esc(b[1])}</b></div>`).join('');
+return `<div class="doc">${o.an?'<div class="st">ANNULÉ</div>':''}<div class="dh"><img src="${LOGO}" alt=""><div><b>ANÇAR DINE NATIONAL DE GUINÉE</b><small>${esc(o.titre)}</small></div><div class="dn">N°<b>${esc(o.num)}</b></div></div>${o.an?`<p class="bad" style="margin:8px 12px">${esc(o.an)}</p>`:''}
+<div class="di">${o.infos.map(i=>`<div><span>${esc(i[0])}</span><b>${esc(i[1])}</b></div>`).join('')}</div>${blocks}${rows?`<div class="aw" style="margin-bottom:0"><b style="font-size:13px;color:#1b5e20">${esc(o.linesTitle||'Détail')}</b></div><table class="dt">${rows}</table>`:''}
+<div class="tt"><span>${esc(o.totLab)}</span><b>${fmt(o.tot)} GNF</b><small>≈ ${fmt(o.tot/st.p.taux)} FCFA</small></div><p class="aw">Arrêté à la somme de :<b>${esc(gnfLettres(o.tot))}</b></p>${o.obs?`<p class="aw">${esc(o.obs)}</p>`:''}
+<div class="sg">${o.sigs.map(s=>`<div>${esc(s)}</div>`).join('')}</div><p class="ft">Établi par la Trésorerie nationale de l’ADNG · ${fd(today())}</p></div>`}
+function wrapL(x,t,w){const out=[];String(t).split('\n').forEach(par=>{let l='';par.split(' ').forEach(wd=>{const n=l?l+' '+wd:wd;if(x.measureText(n).width>w&&l){out.push(l);l=wd}else l=n});out.push(l)});return out}
+function fitT(x,t,b,px,w){let s=px;do{x.font=(b?'bold ':'')+s+'px Arial';s--}while(x.measureText(t).width>w&&s>10);return t}
+function docRender(x,o,W,H,draw){const P=26;let y;
+if(draw){x.fillStyle='#fff';x.fillRect(0,0,W,H);if(LG.complete&&LG.width){x.globalAlpha=.07;const w=380,h=w*LG.height/LG.width;x.drawImage(LG,W/2-w/2,H/2-h/2,w,h);x.globalAlpha=1}
+x.fillStyle='#1b5e20';x.fillRect(0,0,W,104);x.fillStyle='#b71c1c';x.fillRect(0,104,W,5);
+if(LG.complete&&LG.width){x.fillStyle='#fff';x.beginPath();x.arc(60,52,40,0,7);x.fill();x.save();x.beginPath();x.arc(60,52,38,0,7);x.clip();const lh=76*LG.height/LG.width;x.drawImage(LG,22,52-lh/2,76,lh);x.restore()}
+x.textAlign='left';x.fillStyle='#fff';x.font='bold 21px Arial';x.fillText('ANÇAR DINE NATIONAL DE GUINÉE',116,46);x.font='15px Arial';x.fillText(o.titre,116,74);x.textAlign='right';x.font='12px Arial';x.fillText('N°',W-P,40);x.font='bold 17px Arial';x.fillText(o.num,W-P,66);x.textAlign='left'}
+y=109+24;const cw=(W-2*P)/2,rh=50,nr=Math.ceil(o.infos.length/2);
+if(draw){x.fillStyle='#f3f8f3';x.fillRect(P,y,W-2*P,nr*rh);x.strokeStyle='#dfe7df';x.lineWidth=1;x.strokeRect(P+.5,y+.5,W-2*P-1,nr*rh-1);
+o.infos.forEach((it,k)=>{const cx=P+(k%2)*cw,cy=y+Math.floor(k/2)*rh;x.fillStyle='#666';x.font='12px Arial';x.fillText(it[0],cx+12,cy+19);x.fillStyle='#111';fitT(x,it[1],1,16,cw-24);x.fillText(it[1],cx+12,cy+40)});
+for(let k=1;k<nr;k++){x.beginPath();x.moveTo(P,y+k*rh);x.lineTo(W-P,y+k*rh);x.stroke()}x.beginPath();x.moveTo(P+cw,y);x.lineTo(P+cw,y+nr*rh);x.stroke()}
+y+=nr*rh+20;
+(o.blocks||[]).forEach(b=>{x.font='12px Arial';if(draw){x.fillStyle='#666';x.fillText(b[0],P,y)}y+=19;x.font='bold 16px Arial';wrapL(x,b[1],W-2*P).forEach(l=>{if(draw){x.fillStyle='#111';x.fillText(l,P,y)}y+=22});y+=8});
+if((o.lines||[]).length){x.font='bold 14px Arial';if(draw){x.fillStyle='#1b5e20';x.fillText(o.linesTitle||'Détail',P,y)}y+=10;
+o.lines.forEach(l=>{y+=27;x.font='15px Arial';if(draw){x.fillStyle='#111';x.fillText(l[0],P,y);x.textAlign='right';x.fillText(l[1],W-P,y);x.textAlign='left';x.strokeStyle='#ccc';x.setLineDash([3,3]);x.beginPath();x.moveTo(P,y+8);x.lineTo(W-P,y+8);x.stroke();x.setLineDash([])}});y+=22}
+if(draw){x.fillStyle='#e8f5e9';x.fillRect(P,y,W-2*P,78);x.strokeStyle='#1b5e20';x.lineWidth=1.5;x.strokeRect(P,y,W-2*P,78);x.lineWidth=1;x.fillStyle='#111';x.font='bold 15px Arial';x.fillText(o.totLab,P+14,y+34);x.textAlign='right';x.fillStyle='#1b5e20';x.font='bold 28px Arial';x.fillText(fmt(o.tot)+' GNF',W-P-14,y+38);x.fillStyle='#555';x.font='13px Arial';x.fillText('≈ '+fmt(o.tot/st.p.taux)+' FCFA',W-P-14,y+62);x.textAlign='left'}
+y+=78+22;x.font='13px Arial';if(draw){x.fillStyle='#555';x.fillText('Arrêté à la somme de :',P,y)}y+=22;x.font='bold 16px Arial';wrapL(x,gnfLettres(o.tot),W-2*P).forEach(l=>{if(draw){x.fillStyle='#111';x.fillText(l,P,y)}y+=22});y+=6;
+if(o.obs){x.font='14px Arial';wrapL(x,o.obs,W-2*P).forEach(l=>{if(draw){x.fillStyle='#333';x.fillText(l,P,y)}y+=20});y+=6}
+y+=14;const n=o.sigs.length,sw=(W-2*P)/n;x.font='13px Arial';
+if(draw){o.sigs.forEach((s,k)=>{const cx=P+k*sw;x.fillStyle='#444';x.textAlign='center';wrapL(x,s,sw-24).forEach((l,i)=>x.fillText(l,cx+sw/2,y+i*16));x.textAlign='left';x.strokeStyle='#999';x.beginPath();x.moveTo(cx+14,y+92);x.lineTo(cx+sw-14,y+92);x.stroke()})}
+y+=110;x.font='11px Arial';if(draw){x.fillStyle='#888';x.textAlign='center';x.fillText('Établi par la Trésorerie nationale de l’ADNG · '+fd(today()),W/2,y);x.textAlign='left'}y+=24;
+if(draw){x.strokeStyle='#cfd8cf';x.lineWidth=1;x.strokeRect(.5,.5,W-1,H-1);if(o.an){x.save();x.translate(W/2,H/2);x.rotate(-.5);x.fillStyle='rgba(183,28,28,.3)';x.font='bold 96px Arial';x.textAlign='center';x.fillText('ANNULÉ',0,0);x.restore()}}
+return y}
+function docCanvas(o){const W=720,m=document.createElement('canvas').getContext('2d'),H=docRender(m,o,W,0,false),c=document.createElement('canvas'),S=2;c.width=W*S;c.height=H*S;const x=c.getContext('2d');x.scale(S,S);docRender(x,o,W,H,true);return c}
+function shareCanvas(c,name,title){c.toBlob(async b=>{const f=new File([b],name+'.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:title||name});return}}catch(e){if(e.name=='AbortError')return}dl(b,name+'.png')},'image/png')}
+function recuDoc(v){const L=[];spl(v).forEach((k,j)=>{if(k)L.push([st.Q[j][0],fmt(k)])});v.x.forEach((k,j)=>{if(k)L.push([st.N[j]+' (non ordinaire)',fmt(k)])});
+return {titre:'Reçu de paiement des quotas',num:rid(v),infos:[['Date',v.d?fd(v.d):''],['Section',st.S[v.si][1]],['Matricule',mat(v.si)],['Mois concerné',v.mo],['Mode de paiement',v.mode||'—'],['Effectif',st.S[v.si][2]+' membres']],lines:L,linesTitle:'Ventilation du versement',tot:tv(v),totLab:'TOTAL VERSÉ',obs:v.ob?'Observation : '+v.ob:'',sigs:['Le Déposant','Le Trésorier Général (cachet et signature)'],an:v.an?'REÇU ANNULÉ le '+fd(v.an.d)+' — '+v.an.m:''}}
+function bonDoc(i){const d=st.D[i];return {titre:'Bon de sortie de caisse',num:d.u||('BS-'+(i+1)),infos:[['Date',d.d?fd(d.d):''],['Imputation (rubrique)',d.r||'—'],['Bénéficiaire',d.b||'—'],['Pièce justificative n°',d.pj||'—']],blocks:[['Objet de la dépense',d.l||'—']],lines:[],tot:d.m,totLab:'MONTANT DU BON',obs:'',sigs:['Le Bénéficiaire','Le Trésorier Général','Le Président (visa)'],an:d.an?'BON ANNULÉ le '+fd(d.an.d)+' — '+d.an.m:''}}
+function showBon(i){const d=st.D[i];if(!d)return;cur='dep';$('#m').innerHTML=docHtml(bonDoc(i))+`<button class="btn" onclick="shareBon(${i})">Partager le bon en image (WhatsApp)</button><button class="btn s np" onclick="print()">Imprimer le bon</button><button class="btn s" onclick="go('dep')">Retour aux dépenses</button>`;scrollTo(0,0)}
+function shareBon(i){const d=st.D[i];shareCanvas(docCanvas(bonDoc(i)),d.u||('BS-'+(i+1)),d.u)}
+
 function expJ(){bk();dl(new Blob([JSON.stringify(st)],{type:'application/json'}),'ADNG_sauvegarde_'+today()+'.json')}
 function expC(){const q=c=>'"'+String(c).replace(/"/g,'""')+'"',h=['Recu','Date','Matricule','Section','Mois','Mode','Ordinaire'].concat(st.Q.map(x=>x[0]),st.N,['Total','Observation','Statut']);
 const r=st.V.map(v=>[rid(v),fd(v.d),mat(v.si),st.S[v.si][1],v.mo,v.mode,v.g].concat(spl(v),v.x,[v.g+xs(v),v.ob,v.an?'ANNULÉ':'']));
@@ -286,7 +370,7 @@ if(d.type=='section'){if(!isN())return alert('Seul l’admin national peut fusio
 if(JSON.stringify(d.mats)!=JSON.stringify(st.S.map((s,i)=>mat(i))))return alert('Les sections de ce fichier ne correspondent pas à votre configuration. Envoyez-lui votre sauvegarde complète d’abord.');
 const x=merge(d);alert('Fusion terminée : '+x[0]+' paiement(s) ajouté(s), '+x[1]+' mis à jour, '+x[2]+' déjà présent(s).');go('don');return}
 if(!d.S||!d.Q||!d.V)throw 0;if(!confirm('Remplacer les données de cet appareil par ce fichier ?'))return;
-const mine=isS()?st.V.filter(v=>v.si==me.si):[];st=d;if(!st.R)st.R=[];migr();if(mine.length)merge({V:mine,si:me.si});save();go('acc')}catch(e){alert('Fichier invalide.')}el.value=''};r.readAsText(f)}
+const mine=isS()?st.V.filter(v=>v.si==me.si):[];safeSave('avant restauration d’un fichier');st=d;if(!st.R)st.R=[];migr();if(mine.length)merge({V:mine,si:me.si});save();go('acc')}catch(e){alert('Fichier invalide.')}el.value=''};r.readAsText(f)}
 $('#lg').src=LOGO;$('#wm').style.backgroundImage='url('+LOGO+')';
 boot();go('acc');
 </script>
