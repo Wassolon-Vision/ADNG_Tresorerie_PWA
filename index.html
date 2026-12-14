@@ -80,6 +80,8 @@ td button{border:1px solid var(--b);background:var(--c);color:var(--g);border-ra
 .vf.ko h3{color:var(--r)}.vf.wa h3{color:#b26a00}.vf.ok h3{color:var(--g)}
 label.btn{display:block;box-sizing:border-box;width:100%;margin:8px 0}
 .ph .pb,.pb{margin-left:auto;flex:0 0 auto;border:1px solid var(--g);background:var(--c);color:var(--g);border-radius:10px;padding:8px 12px;font-weight:bold;font-size:13px;cursor:pointer}.pd{display:none}
+.cs{display:flex;flex-direction:column;gap:12px;align-items:center;margin:8px 0}.cd{width:85.6mm;height:54mm;border-radius:3.5mm;overflow:hidden;position:relative;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:0 2px 8px rgba(0,0,0,.25);max-width:100%}.cd.r{background:linear-gradient(135deg,#1b5e20,#2e7d32 60%,#43a047);color:#fff;padding:4mm}.cd.v{background:#fff;color:#222;padding:4mm;border:.3mm solid #ccd}.cd.v svg{width:34mm;height:34mm}
+@media print{body.pc header,body.pc nav,body.pc #pf{display:none!important}body.pc #m>*{display:none!important}body.pc #m>#kout{display:block!important}body.pc #kout>.card{display:block!important;border:0;box-shadow:none;padding:0}body.pc #kout .card>*{display:none!important}body.pc #kout .card>.cs{display:flex!important;gap:8mm;padding-top:10mm}body.pc .cd{box-shadow:none}}
 </style></head><body>
 <div id="wm"></div><header><img id="lg" alt="Logo ADNG"><div>Ançar Dine National de Guinée<small id="sub"></small></div></header>
 <nav id="nav"></nav><main id="m"></main><footer id="pf">Toubaka service en collaboration avec <b>Wassolon Vision plus</b></footer>
@@ -98,7 +100,7 @@ if(!st)st=def();if(!st.R)st.R=[];migr();
 let me=null;try{const r=localStorage.getItem('adng_role');if(r)me={r:r=='ecriture'?'nat':'lec',si:0,p:''};else if(localStorage.getItem('adng_loc'))me={r:'nat',si:0,p:''}}catch(e){}
 const hp=s=>{let h=5381;for(const c of String(s))h=((h<<5)+h+c.charCodeAt(0))|0;return String(h)};
 const isN=()=>me&&me.r=='nat',isS=()=>me&&me.r=='sec',isL=()=>me&&me.r=='lec',W=()=>isN()||isS();
-const allow=()=>isN()?['acc','pay','rec','jou','sui','bud','dep','bil','rap','par','don']:isS()?['acc','pay','rec','sui','don']:['acc','rec','jou','sui','bud','bil','rap','don'];
+const allow=()=>isN()?['acc','pay','rec','jou','sui','bud','dep','bil','rap','par','car','don']:isS()?['acc','pay','rec','sui','don']:['acc','rec','jou','sui','bud','bil','rap','don'];
 const roleLbl=()=>{lastSY=tag()+SY;return lastSY};
 function setup(){cur='';$('#nav').innerHTML='';$('#sub').textContent='Choix du profil';
 $('#m').innerHTML=`<div class="card"><h3>Qui utilise cet appareil ?</h3><label>Profil</label><select id="sr" oninput="swR()"><option value="nat">Admin national (tout, fusion des fichiers)</option><option value="sec">Admin de section (saisie de sa section)</option><option value="lec">Lecteur (consultation seulement)</option></select>
@@ -124,7 +126,7 @@ function agg(){const a={q:st.Q.map(()=>0),x:st.N.map(()=>0),s:st.S.map(()=>({g:0
 st.V.filter(v=>!v.an).forEach(v=>{spl(v).forEach((k,j)=>a.q[j]+=k);v.x.forEach((k,j)=>a.x[j]+=k);const s=a.s[v.si];s.g+=v.g;s.x+=xs(v);s.n++;s.m[MOIS.indexOf(v.mo)]+=v.g});return a}
 const dep=()=>st.D.filter(d=>!d.an).reduce((a,d)=>a+d.m,0);
 const rubr=()=>st.Q.map(q=>q[0]).concat(st.N);
-const tabs=[['acc','🏠 Accueil'],['pay','💰 Paiement'],['rec','🧾 Reçus'],['jou','📒 Journal'],['sui','📈 Suivi'],['bud','📊 Budget'],['dep','📤 Dépenses'],['bil','📘 Bilan'],['rap','📝 Rapport'],['par','⚙️ Paramètres'],['don','💾 Données']];
+const tabs=[['acc','🏠 Accueil'],['pay','💰 Paiement'],['rec','🧾 Reçus'],['jou','📒 Journal'],['sui','📈 Suivi'],['bud','📊 Budget'],['dep','📤 Dépenses'],['bil','📘 Bilan'],['rap','📝 Rapport'],['par','⚙️ Paramètres'],['car','💳 Carte'],['don','💾 Données']];
 let cur='acc',selRec=0;
 function go(k){if(!me)return loginScreen();if(!allow().includes(k))k='acc';cur=k;$('#nav').innerHTML=tabs.filter(t=>allow().includes(t[0])).map(t=>`<button class="${t[0]==k?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');
 $('#sub').textContent=`Exercice ${exL()} · GNF · 1 FCFA = ${st.p.taux} GNF`+(window.OFF||'');$('#sub').textContent+=roleLbl();$('#m').innerHTML=pageHead(k)+V[k]();scrollTo(0,0)}
@@ -312,7 +314,7 @@ function push(){if(!fb||!fbUser||!isN())return;if(!hasData()&&!st.sy)return;clea
 fb.F.setDoc(fb.F.doc(fb.db,'adng','etat'),{data:JSON.stringify(st),t,by:fbUser.uid}).catch(()=>{SY=' · envoi refusé';upSub()})},1200)}
 async function boot(){const f=await fbInit();if(!f)return;f.Au.onAuthStateChanged(f.auth,u=>{if(u&&!fbUser)afterAuth(u)})}
 const syncMsg=()=>fbUser?'Connecté : '+String(fbUser.email||'').replace('@adng.invalid','')+' — mode '+(isN()?'saisie':'lecture')+'.'+SY:'Mode sans connexion : les données restent sur cet appareil.';
-const APP_VER='v18 · 13/12/2026';
+const APP_VER='v19 · 14/12/2026';
 function enLettres(n){n=Math.floor(Math.abs(Number(n)||0));if(n==0)return 'zéro';
 const U=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'],D=['','','vingt','trente','quarante','cinquante','soixante'];
 const c99=(m,fin)=>{if(m<20)return U[m];const d=Math.floor(m/10),r=m%10;if(d<=6)return D[d]+(r==0?'':(r==1?' et un':'-'+U[r]));if(d==7)return 'soixante'+(r==1?' et onze':'-'+U[10+r]);if(d==8)return 'quatre-vingt'+(r==0?(fin?'s':''):'-'+U[r]);return 'quatre-vingt-'+U[10+r]};
@@ -390,7 +392,7 @@ function bonDoc(i){const d=st.D[i];return {titre:'Bon de sortie de caisse',num:d
 
 const PF='Toubaka service en collaboration avec Wassolon Vision plus';
 const PUB='https://wassolon-vision.github.io/ADNG_Tresorerie_PWA/';
-const PAGES={pay:['💰','Paiement des quotas','Enregistrez le versement d’une section : il est réparti automatiquement'],rec:['🧾','Reçus','Historique par section, reçus à partager'],jou:['📒','Journal de caisse','Entrées, sorties et solde cumulé'],sui:['📈','Suivi des sections',()=>'Attendu, encaissé et arriérés sur '+moisN()+' mois de l’exercice '+exL()],bud:['📊','Budget prévisionnel','Quotas ordinaires : prévu et réalisé'],dep:['📤','Dépenses','Sorties de caisse, bons et pièces justificatives'],bil:['📘','Bilan','Situation par rubrique et reste à reverser à la FADI'],rap:['📝','Rapport de réunion','Rapport financier prêt à imprimer'],par:['⚙️','Paramètres','Cotisation, quotas, rubriques et ancien solde'],don:['💾','Données','Synchronisation, sauvegardes et vérification par code QR']};
+const PAGES={pay:['💰','Paiement des quotas','Enregistrez le versement d’une section : il est réparti automatiquement'],rec:['🧾','Reçus','Historique par section, reçus à partager'],jou:['📒','Journal de caisse','Entrées, sorties et solde cumulé'],sui:['📈','Suivi des sections',()=>'Attendu, encaissé et arriérés sur '+moisN()+' mois de l’exercice '+exL()],bud:['📊','Budget prévisionnel','Quotas ordinaires : prévu et réalisé'],dep:['📤','Dépenses','Sorties de caisse, bons et pièces justificatives'],bil:['📘','Bilan','Situation par rubrique et reste à reverser à la FADI'],rap:['📝','Rapport de réunion','Rapport financier prêt à imprimer'],par:['⚙️','Paramètres','Cotisation, quotas, rubriques et ancien solde'],car:['💳','Cartes d’accès','Cartes personnelles à QR pour se connecter depuis n’importe quel appareil'],don:['💾','Données','Synchronisation, sauvegardes et vérification par code QR']};
 function strip(k){const kc=(a,b,c)=>`<div class="kc"><span>${a}</span><b>${b}</b>${c?`<em>${c}</em>`:''}</div>`,g=x=>`<div class="kg np">${x}</div>`;
 if(k=='rec'){const l=st.V.filter(v=>!v.an);return g(kc('Reçus émis',l.length,(st.V.length-l.length)+' annulé(s)')+kc('Total versé',fmt(l.reduce((a,v)=>a+tv(v),0))+' GNF'))}
 if(k=='jou'){const D=dashData();return g(kc('Solde actuel',fmt(D.solde)+' GNF','≈ '+fmt(D.solde/st.p.taux)+' FCFA')+kc('Opérations',allOps().filter(x=>!x.an).length))}
@@ -511,6 +513,62 @@ if(!s&&fb&&fbUser){try{const d=await fb.F.getDoc(fb.F.doc(fb.db,'arch',a.id));if
 if(!s)return alert('La sauvegarde complète n’est pas disponible sur cet appareil. Elle a été téléchargée au moment de la clôture : retrouvez le fichier ADNG_cloture_'+a.lib+'.');
 dl(new Blob([s],{type:'application/json'}),'ADNG_cloture_'+a.lib+'.json')}
 
+/* ---------- carte d'accès (QR + code PIN) ---------- */
+const b64u=b=>btoa(String.fromCharCode.apply(null,b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function kKey(pin,salt){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function cardEnc(id,pw,pin){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await kKey(pin,salt),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify([id,pw]))));const o=new Uint8Array(28+ct.length);o.set(salt);o.set(iv,16);o.set(ct,28);return b64u(o)}
+async function cardDec(s,pin){const o=unb64u(s),k=await kKey(pin,o.slice(0,16)),pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:o.slice(16,28)},k,o.slice(28));return JSON.parse(new TextDecoder().decode(pt))}
+function cardLogin(tok){cur='';$('#nav').innerHTML='';$('#sub').textContent='Connexion par carte';window.__tok=tok;
+$('#m').innerHTML=`<div class="card" style="text-align:center"><div style="font-size:46px">💳</div><h3 style="justify-content:center">Carte d’accès ADNG</h3><p class="note">Saisissez le code PIN à 6 chiffres de votre carte.</p><input id="kp" type="password" inputmode="numeric" maxlength="6" autocomplete="one-time-code" style="text-align:center;font-size:24px;letter-spacing:8px" placeholder="••••••"><button class="btn" id="kb" onclick="cardGo()">Se connecter</button><button class="btn s" onclick="history.replaceState(null,'',appUrl());boot();go('acc')">Utiliser l’identifiant à la place</button></div>`}
+async function cardGo(){const pin=($('#kp').value||'').trim(),b=$('#kb'),re=()=>{b.disabled=false;b.textContent='Se connecter'};
+if(!/^\d{6}$/.test(pin))return alert('Le code PIN comporte 6 chiffres.');if(!window.crypto||!crypto.subtle)return alert('Ouvrez le lien de la carte avec Chrome ou Safari (adresse https).');b.disabled=true;b.textContent='Vérification…';
+let c;try{c=await cardDec(window.__tok,pin)}catch(e){re();return alert('Code PIN incorrect, ou carte abîmée.')}
+const f=await fbInit();if(!f){re();return alert('Connexion impossible : vérifiez internet.')}
+try{const u=await f.Au.signInWithEmailAndPassword(f.auth,c[0]+'@adng.invalid',c[1]);history.replaceState(null,'',appUrl());window.__tok=null;await afterAuth(u.user)}catch(e){re();alert('Cette carte n’est plus valable (mot de passe changé) ou il n’y a pas de connexion.')}}
+V.car=()=>{if(!isN())return '<div class="card"><p>Réservé au Trésorier Général.</p></div>';
+return `<div class="card"><h3>Créer une carte d’accès</h3><p class="note">La carte porte un code QR. En le scannant avec n’importe quel téléphone, le titulaire ouvre l’application et se connecte après avoir saisi son code PIN à 6 chiffres. Le mot de passe est chiffré avec ce code PIN et n’est enregistré nulle part dans l’application. Une application ne peut pas écrire sur une bande magnétique : la carte s’imprime (taille carte bancaire) ou s’envoie en image.</p>
+<label>Nom et prénom du titulaire</label><input id="kn"><label>Fonction</label><input id="kf" placeholder="Ex. : Trésorier de section"><label>Section ou structure</label><input id="ks" placeholder="Ex. : Kankan">
+<label>Identifiant de connexion (celui de l’écran de connexion)</label><input id="ki" autocapitalize="none" autocomplete="off"><label>Mot de passe de ce compte</label><input id="kw" type="password" autocomplete="new-password"><label>Code PIN à 6 chiffres (à remettre séparément au titulaire)</label><input id="kc" inputmode="numeric" maxlength="6" autocomplete="off">
+<button class="btn" onclick="cardMake()">Vérifier le compte et créer la carte</button></div><div id="kout"></div>${regCard()}`};
+function regCard(){const K=st.K||[];return `<div class="card np"><h3>Cartes émises (${K.length})</h3>${K.map((k,i)=>`<div style="display:flex;gap:6px;align-items:center;margin-top:6px"><div style="flex:1;font-size:13px"><b>${esc(k.n)}</b> · ${esc(k.no)}<br><span class="note">${esc(k.f||'')}${k.s?' · '+esc(k.s):''} · accès ${esc(k.role)} · ${fd(k.d)}</span></div><button class="btn d" style="width:auto;margin:0;padding:6px 12px" onclick="regDel(${i})">✕</button></div>`).join('')||'<p class="note">Aucune carte créée.</p>'}<p class="note">Carte perdue : changez le mot de passe du compte dans Firebase (Authentication), la carte devient inutilisable. Créez de préférence un compte par personne, pour pouvoir bloquer une seule carte.</p></div>`}
+function regDel(i){if(!isN()||!confirm('Retirer cette carte de la liste ? (le compte reste actif tant que son mot de passe ne change pas)'))return;st.K.splice(i,1);save();go('car')}
+async function cardMake(){if(!isN())return;const g=i=>($('#'+i).value||'').trim(),n=g('kn'),fn=g('kf'),s=g('ks'),id=g('ki').toLowerCase(),pw=$('#kw').value,pin=g('kc');
+if(!n||!id||!pw)return alert('Renseignez le nom, l’identifiant et le mot de passe.');if(!/^\d{6}$/.test(pin))return alert('Le code PIN doit comporter exactement 6 chiffres.');
+if(!window.crypto||!crypto.subtle)return alert('Ouvrez l’application avec son lien https pour créer une carte.');
+const f=await fbInit();if(!f||!fbUser)return alert('Connectez-vous avec le compte de saisie et internet : le compte est vérifié avant de créer la carte.');
+$('#kout').innerHTML='<div class="card"><p class="note">Vérification du compte…</p></div>';let role='';
+try{const app=f.A.getApps().find(a=>a.name=='chk')||f.A.initializeApp(FB,'chk'),au=f.Au.getAuth(app),c=await f.Au.signInWithEmailAndPassword(au,id+'@adng.invalid',pw);const d=await f.F.getDoc(f.F.doc(f.db,'users',c.user.uid));role=d.exists()?(d.data().role||''):'';await f.Au.signOut(au)}catch(e){$('#kout').innerHTML='';return alert('Identifiant ou mot de passe incorrect, ou pas de connexion : la carte n’a pas été créée.')}
+if(role!='ecriture'&&role!='lecture'){$('#kout').innerHTML='';return alert('Ce compte n’a pas de rôle valide : la carte n’a pas été créée.')}
+const tok=await cardEnc(id,pw,pin),no='ADNG-'+today().slice(0,4)+'-'+String((st.K||[]).length+1).padStart(3,'0'),o={n,f:fn,s,no,role:role=='ecriture'?'Saisie':'Lecture',url:baseUrl()+'#k='+tok,d:today()};
+st.K=(st.K||[]);st.K.push({no,n,f:fn,s,role:o.role,d:o.d});save();window.__card=o;
+cardShow(o)}
+function cardHtml(o){const lg=`<img src="${LOGO}" alt="" style="width:11mm;height:11mm;border-radius:50%;object-fit:cover;background:#fff">`;
+return `<div class="cs"><div class="cd r"><div style="display:flex;gap:3mm;align-items:center">${lg}<div><div style="font-weight:bold;font-size:8.5pt;letter-spacing:.2pt">ANÇAR DINE NATIONALE DE GUINÉE</div><div style="font-size:6.5pt;opacity:.9">CARTE D’ACCÈS · TRÉSORERIE</div></div></div>
+<div style="margin-top:5mm"><div style="font-size:13pt;font-weight:bold;line-height:1.15;word-break:break-word">${esc(o.n)}</div><div style="font-size:8.5pt;margin-top:1.2mm">${esc(o.f||'')}</div><div style="font-size:8pt;opacity:.9">${esc(o.s||'')}</div></div>
+<div style="position:absolute;left:4mm;right:4mm;bottom:8.5mm;display:flex;justify-content:space-between;font-size:7pt"><span>N° ${esc(o.no)}</span><span>Accès : ${esc(o.role)}</span></div>
+<div style="position:absolute;left:0;right:0;bottom:2.5mm;text-align:center;font-size:5pt;opacity:.9">Toubaka service en collaboration avec Wassolon Vision plus</div></div>
+<div class="cd v"><div style="display:flex;gap:3.5mm;align-items:center;height:100%"><div style="flex:0 0 auto">${qrSvg(o.url,300)}</div><div style="font-size:6.3pt;line-height:1.35"><b style="font-size:7.5pt;color:#1b5e20">Scannez avec l’appareil photo</b><br>1. Ouvrez le lien affiché.<br>2. Saisissez votre code PIN à 6 chiffres.<br>Accès sur tous vos appareils.<br><br><b>Carte personnelle et confidentielle.</b><br>Ne communiquez jamais votre PIN. En cas de perte, prévenez le Trésorier Général.</div></div>
+<div style="position:absolute;left:0;right:0;bottom:2mm;text-align:center;font-size:5pt;color:#1b5e20;font-weight:bold">Toubaka service en collaboration avec Wassolon Vision plus</div></div></div>`}
+function cardShow(o){$('#kout').innerHTML=`<div class="card"><h3>Carte de ${esc(o.n)}</h3>${cardHtml(o)}<p class="note">Le code PIN n’est pas écrit sur la carte : remettez-le séparément à son titulaire.${o.role=='Saisie'?' <b>Cette carte donne le droit de saisie : réservez-la au titulaire.</b>':''}</p><button class="btn" onclick="cardShare()">Partager l’image de la carte (WhatsApp)</button><button class="btn s" onclick="cardPrint()">Imprimer à la taille d’une carte</button></div>`;scrollTo(0,document.body.scrollHeight)}
+function cardPrint(){document.body.classList.add('pc');addEventListener('afterprint',()=>document.body.classList.remove('pc'),{once:true});print()}
+function cardCanvas(o){const W=1011,H=638,P=40,c=document.createElement('canvas');c.width=W+2*P;c.height=2*H+3*P;const x=c.getContext('2d');x.fillStyle='#eef2ee';x.fillRect(0,0,c.width,c.height);
+const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+const ft=(Y)=>{x.textAlign='center';x.font='bold 21px Arial';x.fillText('Toubaka service en collaboration avec Wassolon Vision plus',P+W/2,Y);x.textAlign='left'};
+x.save();rr(P,P,W,H,38);x.clip();const g=x.createLinearGradient(P,P,P+W,P+H);g.addColorStop(0,'#1b5e20');g.addColorStop(.6,'#2e7d32');g.addColorStop(1,'#43a047');x.fillStyle=g;x.fillRect(P,P,W,H);
+x.beginPath();x.arc(P+W-30,P+H+20,300,0,7);x.fillStyle='rgba(255,255,255,.07)';x.fill();
+x.save();x.beginPath();x.arc(P+92,P+92,58,0,7);x.clip();x.fillStyle='#fff';x.fillRect(P+30,P+30,124,124);if(LG.complete&&LG.width)x.drawImage(LG,P+34,P+34,116,116);x.restore();
+x.fillStyle='#fff';x.font='bold 36px Arial';x.fillText('ANÇAR DINE NATIONALE DE GUINÉE',P+170,P+82);x.font='26px Arial';x.fillStyle='rgba(255,255,255,.9)';x.fillText('CARTE D’ACCÈS · TRÉSORERIE',P+170,P+122);
+x.fillStyle='#fff';let y=P+250;wrapL((fitT(x,o.n,true,62,W-90),x),o.n,W-90).slice(0,2).forEach(l=>{x.fillText(l,P+45,y);y+=70});
+x.font='34px Arial';x.fillText(o.f||'',P+45,y+4);x.font='30px Arial';x.fillStyle='rgba(255,255,255,.9)';x.fillText(o.s||'',P+45,y+46);
+x.font='28px Arial';x.fillStyle='#fff';x.fillText('N° '+o.no,P+45,P+H-95);x.textAlign='right';x.fillText('Accès : '+o.role,P+W-45,P+H-95);x.textAlign='left';x.fillStyle='rgba(255,255,255,.92)';ft(P+H-35);x.restore();
+const Y2=2*P+H;x.save();rr(P,Y2,W,H,38);x.clip();x.fillStyle='#fff';x.fillRect(P,Y2,W,H);qrDraw(x,o.url,P+30,Y2+90,420);
+const tx=P+480;x.fillStyle='#1b5e20';x.font='bold 34px Arial';x.fillText('Scannez avec l’appareil photo',tx,Y2+130);x.fillStyle='#222';x.font='28px Arial';
+['1. Ouvrez le lien affiché.','2. Saisissez votre code PIN','    à 6 chiffres.','Accès sur tous vos appareils.'].forEach((l,i)=>x.fillText(l,tx,Y2+190+i*42));
+x.font='bold 27px Arial';x.fillText('Carte personnelle et confidentielle.',tx,Y2+400);x.font='25px Arial';['Ne communiquez jamais votre PIN.','En cas de perte, prévenez le','Trésorier Général.'].forEach((l,i)=>x.fillText(l,tx,Y2+440+i*36));
+x.fillStyle='#1b5e20';ft(Y2+H-30);x.restore();x.strokeStyle='#c8d4c8';x.lineWidth=3;rr(P,P,W,H,38);x.stroke();rr(P,Y2,W,H,38);x.stroke();return c}
+function cardShare(){const o=window.__card;if(!o)return;shareCanvas(cardCanvas(o),'Carte_ADNG_'+o.no,'Carte d’accès ADNG')}
+
 function expJ(){bk();dl(new Blob([JSON.stringify(st)],{type:'application/json'}),'ADNG_sauvegarde_'+today()+'.json')}
 function expC(){const q=c=>'"'+String(c).replace(/"/g,'""')+'"',h=['Recu','Date','Matricule','Section','Mois','Mode','Ordinaire'].concat(st.Q.map(x=>x[0]),st.N,['Total','Observation','Statut']);
 const r=st.V.map(v=>[rid(v),fd(v.d),mat(v.si),st.S[v.si][1],v.mo,v.mode,v.g].concat(spl(v),v.x,[v.g+xs(v),v.ob,v.an?'ANNULÉ':'']));
@@ -522,6 +580,6 @@ const x=merge(d);alert('Fusion terminée : '+x[0]+' paiement(s) ajouté(s), '+x[
 if(!d.S||!d.Q||!d.V)throw 0;if(!confirm('Remplacer les données de cet appareil par ce fichier ?'))return;
 const mine=isS()?st.V.filter(v=>v.si==me.si):[];safeSave('avant restauration d’un fichier');st=d;if(!st.R)st.R=[];migr();if(mine.length)merge({V:mine,si:me.si});save();go('acc')}catch(e){alert('Fichier invalide.')}el.value=''};r.readAsText(f)}
 $('#lg').src=LOGO;$('#wm').style.backgroundImage='url('+LOGO+')';
-const _Q=new URLSearchParams(location.search),_V=_Q.get('v');if(_V)verifyScreen(_V,_Q.get('n'),_Q.get('m'));else{boot();go('acc')}
+const _Q=new URLSearchParams(location.search),_V=_Q.get('v');if(_V)verifyScreen(_V,_Q.get('n'),_Q.get('m'));else if(location.hash.indexOf('#k=')==0)cardLogin(location.hash.slice(3));else{boot();go('acc')}
 </script>
 <script>var OFF='';if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(reg=>{reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state=='installed'&&navigator.serviceWorker.controller)upd()})});return navigator.serviceWorker.ready}).then(()=>{OFF=' · hors ligne prêt ✓';var e=document.getElementById('sub');if(e)e.textContent+=OFF}).catch(()=>{}))</script></body></html>
