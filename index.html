@@ -120,7 +120,7 @@ if(!st)st=def();if(!st.R)st.R=[];migr();
 let me=null;try{const r=localStorage.getItem('adng_role');if(r)me={r:r=='ecriture'?'nat':'lec',si:0,p:''};else if(localStorage.getItem('adng_loc'))me={r:'nat',si:0,p:''}}catch(e){}
 const hp=s=>{let h=5381;for(const c of String(s))h=((h<<5)+h+c.charCodeAt(0))|0;return String(h)};
 const isN=()=>me&&me.r=='nat',isS=()=>me&&me.r=='sec',isL=()=>me&&me.r=='lec',W=()=>isN()||isS();
-const allow=()=>isN()?['acc','pay','rec','jou','sui','bud','dep','ent','bil','rap','tre','par','car','don']:isS()?['acc','pay','rec','sui','tre','don']:['acc','rec','jou','sui','bud','bil','rap','tre','don'];
+const allow=()=>isN()?['acc','pay','rec','jou','sui','bud','dep','ent','ia','bil','rap','tre','par','car','don']:isS()?['acc','pay','rec','sui','tre','don']:['acc','rec','jou','sui','bud','bil','rap','tre','don'];
 const roleLbl=()=>{lastSY=tag()+SY;return lastSY};
 function setup(){cur='';$('#nav').innerHTML='';$('#sub').textContent='Choix du profil';
 $('#m').innerHTML=`<div class="card"><h3>Qui utilise cet appareil ?</h3><label>Profil</label><select id="sr" oninput="swR()"><option value="nat">Admin national (tout, fusion des fichiers)</option><option value="sec">Admin de section (saisie de sa section)</option><option value="lec">Lecteur (consultation seulement)</option></select>
@@ -146,10 +146,10 @@ function agg(){const a={q:st.Q.map(()=>0),x:st.N.map(()=>0),eo:rubr().map(()=>0)
 st.V.filter(v=>!v.an).forEach(v=>{spl(v).forEach((k,j)=>a.q[j]+=k);v.x.forEach((k,j)=>a.x[j]+=k);const s=a.s[v.si];s.g+=v.g;s.x+=xs(v);s.n++;s.m[MOIS.indexOf(v.mo)]+=v.g});return a}
 const dep=()=>st.D.filter(d=>!d.an).reduce((a,d)=>a+d.m,0);
 const rubr=()=>st.Q.map(q=>q[0]).concat(st.N);
-const tabs=[['acc','🏠 Accueil'],['pay','💰 Paiement'],['rec','🧾 Reçus'],['jou','📒 Journal'],['sui','📈 Suivi'],['bud','📊 Budget'],['dep','📤 Dépenses'],['ent','➕ Autres entrées'],['bil','📘 Bilan'],['rap','📝 Rapport'],['tre','👥 Trésoriers'],['par','⚙️ Paramètres'],['car','💳 Carte'],['don','💾 Données']];
+const tabs=[['acc','🏠 Accueil'],['pay','💰 Paiement'],['rec','🧾 Reçus'],['jou','📒 Journal'],['sui','📈 Suivi'],['bud','📊 Budget'],['dep','📤 Dépenses'],['ent','➕ Autres entrées'],['ia','🤖 Assistant'],['bil','📘 Bilan'],['rap','📝 Rapport'],['tre','👥 Trésoriers'],['par','⚙️ Paramètres'],['car','💳 Carte'],['don','💾 Données']];
 let cur='acc',selRec=0;
 function go(k){if(!me)return loginScreen();if(!allow().includes(k))k='acc';cur=k;$('#nav').innerHTML=tabs.filter(t=>allow().includes(t[0])).map(t=>`<button class="${t[0]==k?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');
-$('#sub').textContent=`Exercice ${exL()} · GNF · 1 FCFA = ${st.p.taux} GNF`+(window.OFF||'');$('#sub').textContent+=roleLbl();$('#m').innerHTML=pageHead(k)+V[k]();scrollTo(0,0)}
+$('#sub').textContent=`Exercice ${exL()} · GNF · 1 FCFA = ${st.p.taux} GNF`+(window.OFF||'');$('#sub').textContent+=roleLbl();$('#m').innerHTML=pageHead(k)+V[k]();if(k=='ia')iaRender();else scrollTo(0,0)}
 const V={};
 
 V.pay=()=>`<div class="card"><h3>Paiement d’une section</h3>
@@ -335,7 +335,7 @@ function push(){if(!fb||!fbUser||!isN())return;if(!hasData()&&!st.sy)return;clea
 fb.F.setDoc(fb.F.doc(fb.db,'adng','etat'),{data:JSON.stringify(st),t,by:fbUser.uid}).catch(()=>{SY=' · envoi refusé';upSub()})},1200)}
 async function boot(){const f=await fbInit();if(!f)return;f.Au.onAuthStateChanged(f.auth,u=>{if(u&&!fbUser)afterAuth(u)})}
 const syncMsg=()=>fbUser?'Connecté : '+String(fbUser.email||'').replace('@adng.invalid','')+' — mode '+(isN()?'saisie':'lecture')+'.'+SY:'Mode sans connexion : les données restent sur cet appareil.';
-const APP_VER='v36 · 18/12/2026';
+const APP_VER='v37 · 22/12/2026';
 function enLettres(n){n=Math.floor(Math.abs(Number(n)||0));if(n==0)return 'zéro';
 const U=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'],D=['','','vingt','trente','quarante','cinquante','soixante'];
 const c99=(m,fin)=>{if(m<20)return U[m];const d=Math.floor(m/10),r=m%10;if(d<=6)return D[d]+(r==0?'':(r==1?' et un':'-'+U[r]));if(d==7)return 'soixante'+(r==1?' et onze':'-'+U[10+r]);if(d==8)return 'quatre-vingt'+(r==0?(fin?'s':''):'-'+U[r]);return 'quatre-vingt-'+U[10+r]};
@@ -413,7 +413,7 @@ function bonDoc(i){const d=st.D[i];return {titre:'Bon de sortie de caisse',num:d
 
 const PF='Application générée par TOUBAKA GROUPE';
 const PUB='https://wassolon-vision.github.io/ADNG_Tresorerie_PWA/';
-const PAGES={ent:['➕','Autres entrées en caisse','Dons, subventions et autres recettes qui ne viennent pas des sections'],tre:['👥','Les trésoriers','Informations personnelles et photos des trésoriers'],pay:['💰','Paiement des quotas','Enregistrez le versement d’une section : il est réparti automatiquement'],rec:['🧾','Reçus','Historique par section, reçus à partager'],jou:['📒','Journal de caisse','Entrées, sorties et solde cumulé'],sui:['📈','Suivi des sections',()=>'Attendu, encaissé et arriérés sur '+moisN()+' mois de l’exercice '+exL()],bud:['📊','Budget prévisionnel','Quotas ordinaires : prévu et réalisé'],dep:['📤','Dépenses','Sorties de caisse, bons et pièces justificatives'],bil:['📘','Bilan','Situation par rubrique et reste à reverser à la FADI'],rap:['📝','Rapport de réunion','Rapport financier prêt à imprimer'],par:['⚙️','Paramètres','Cotisation, quotas, rubriques et ancien solde'],car:['💳','Cartes d’accès','Cartes personnelles à QR pour se connecter depuis n’importe quel appareil'],don:['💾','Données','Synchronisation, sauvegardes et vérification par code QR']};
+const PAGES={ia:['🤖','Assistant','Posez vos questions et préparez vos saisies par la voix ou le texte'],ent:['➕','Autres entrées en caisse','Dons, subventions et autres recettes qui ne viennent pas des sections'],tre:['👥','Les trésoriers','Informations personnelles et photos des trésoriers'],pay:['💰','Paiement des quotas','Enregistrez le versement d’une section : il est réparti automatiquement'],rec:['🧾','Reçus','Historique par section, reçus à partager'],jou:['📒','Journal de caisse','Entrées, sorties et solde cumulé'],sui:['📈','Suivi des sections',()=>'Attendu, encaissé et arriérés sur '+moisN()+' mois de l’exercice '+exL()],bud:['📊','Budget prévisionnel','Quotas ordinaires : prévu et réalisé'],dep:['📤','Dépenses','Sorties de caisse, bons et pièces justificatives'],bil:['📘','Bilan','Situation par rubrique et reste à reverser à la FADI'],rap:['📝','Rapport de réunion','Rapport financier prêt à imprimer'],par:['⚙️','Paramètres','Cotisation, quotas, rubriques et ancien solde'],car:['💳','Cartes d’accès','Cartes personnelles à QR pour se connecter depuis n’importe quel appareil'],don:['💾','Données','Synchronisation, sauvegardes et vérification par code QR']};
 function strip(k){const kc=(a,b,c)=>`<div class="kc"><span>${a}</span><b>${b}</b>${c?`<em>${c}</em>`:''}</div>`,g=x=>`<div class="kg np">${x}</div>`;
 if(k=='rec'){const l=st.V.filter(v=>!v.an);return g(kc('Reçus émis',l.length,(st.V.length-l.length)+' annulé(s)')+kc('Total versé',fmt(l.reduce((a,v)=>a+tv(v),0))+' GNF'))}
 if(k=='jou'){const D=dashData();return g(kc('Solde actuel',fmt(D.solde)+' GNF','≈ '+fmt(D.solde/st.p.taux)+' FCFA')+kc('Opérations',allOps().filter(x=>!x.an).length))}
@@ -639,6 +639,65 @@ return `<div class="card np"><h3>Nouvelle entrée en caisse</h3><p class="note">
 <label>Montant (GNF)</label><input id="em" inputmode="numeric"><label>Rubrique concernée</label><select id="er"><option value="">Non réparti (caisse générale)</option>${rubr().map(r=>`<option>${esc(r)}</option>`).join('')}</select>
 <label>Mode de paiement</label><select id="emd">${MODES.map(m=>`<option>${m}</option>`).join('')}</select><label>Observation</label><input id="eb"><button class="btn" onclick="saveEnt()">Enregistrer l’entrée</button></div>
 <div class="card"><h3>Entrées hors sections (${E.filter(e=>!e.an).length})</h3><p>Total de l’exercice : <b>${fmt(T)} GNF</b></p>${E.length?E.map(e=>`<div style="border-top:1px solid #0001;padding:8px 0;${e.an?'opacity:.55':''}"><div style="display:flex;justify-content:space-between;gap:8px"><b style="${e.an?'text-decoration:line-through':''}">${fmt(e.m)} GNF</b><span class="note">${fd(e.d)} · ${esc(e.u||'')}</span></div><div style="font-size:14px">${esc(e.nat||'')}${e.l?' — '+esc(e.l):''}${e.o?' · '+esc(e.o):''}</div><div class="note">${e.r?'Rubrique : '+esc(e.r):'Non réparti'}${e.md?' · '+esc(e.md):''}${e.ob?' · '+esc(e.ob):''}${e.an?' · ANNULÉE : '+esc(e.an.m):''}</div>${isN()?`<button class="btn s np" style="width:auto;margin:6px 0 0;padding:6px 12px" onclick="${e.an?'retE':'annulE'}(${e.id})">${e.an?'Rétablir':'Annuler'}</button>`:''}</div>`).join(''):'<p class="note">Aucune entrée pour le moment.</p>'}</div>`};
+
+/* ===== Assistant IA (v37) ===== */
+const AIURL='https://adng-assistant.wassolon-vision-tech.workers.dev/';
+window.__iaH=window.__iaH||[];window.__iaM=window.__iaM||[];window.__iaP=window.__iaP||{};window.__iaB=false;
+const IATOOLS=[
+{name:'lire',description:'Lit les données réelles de l’application (en GNF). Sujets : resume, sections, depenses, entrees, paiements, rubriques.',input_schema:{type:'object',properties:{sujet:{type:'string',enum:['resume','sections','depenses','entrees','paiements','rubriques']}},required:['sujet']}},
+{name:'proposer_depense',description:'Prépare une dépense (bon de sortie). L’utilisateur doit confirmer lui-même.',input_schema:{type:'object',properties:{montant:{type:'number'},rubrique:{type:'string'},libelle:{type:'string'},date:{type:'string',description:'AAAA-MM-JJ, par défaut aujourd’hui'}},required:['montant','rubrique','libelle']}},
+{name:'proposer_entree',description:'Prépare une entrée en caisse hors sections (don, subvention, vente…). L’utilisateur doit confirmer.',input_schema:{type:'object',properties:{montant:{type:'number'},nature:{type:'string',enum:ENAT},provenance:{type:'string'},objet:{type:'string'},rubrique:{type:'string',description:'vide = non réparti'},date:{type:'string'}},required:['montant','nature']}},
+{name:'proposer_paiement',description:'Prépare un versement ordinaire d’une section (reçu). L’utilisateur doit confirmer.',input_schema:{type:'object',properties:{section:{type:'string'},mois:{type:'string'},montant:{type:'number'},mode:{type:'string',enum:MODES},date:{type:'string'}},required:['section','mois','montant']}}];
+function iaLire(su){const a=agg(),D=dashData(),n=moisN();
+if(su=='resume')return {exercice:exL(),solde_caisse:D.solde,ancien_solde:D.s0,encaisse_sections:D.enc+D.nx,autres_entrees:D.et,depenses:D.d,non_reparti:D.aut,mois_comptes:n,cotisation_mensuelle_par_membre:st.p.cotis};
+if(su=='sections')return st.S.map((x,i)=>{const att=x[2]*st.p.cotis*n,g=a.s[i].g;return {section:x[1],membres:x[2],attendu:att,verse:g,arriere:Math.max(0,att-g)}});
+if(su=='depenses')return st.D.filter(d=>!d.an).slice(-30).map(d=>({date:d.d,rubrique:d.r,libelle:d.l,montant:d.m}));
+if(su=='entrees')return (st.E||[]).filter(e=>!e.an).slice(-30).map(e=>({date:e.d,nature:e.nat,provenance:e.o,objet:e.l,rubrique:e.r||'non réparti',montant:e.m}));
+if(su=='paiements')return st.V.filter(v=>!v.an).slice(-30).map(v=>({date:v.d,section:st.S[v.si][1],mois:v.mo,montant:v.g+xs(v)}));
+if(su=='rubriques')return rubr();return {erreur:'sujet inconnu'}}
+function iaProp(nm,i){const dt=/^\d{4}-\d{2}-\d{2}$/.test(i.date||'')?i.date:today(),m=Math.round(+i.montant);
+if(!(m>0))return {err:'Montant invalide.'};
+if(nm=='proposer_depense'){const R=rubr(),r=R.find(x=>x.toLowerCase()==String(i.rubrique||'').toLowerCase());if(!r)return {err:'Rubrique inconnue. Rubriques : '+R.join(', ')};
+return {t:'depense',m,d:dt,r,l:String(i.libelle||'').slice(0,200)}}
+if(nm=='proposer_entree'){const R=rubr(),r=i.rubrique?R.find(x=>x.toLowerCase()==String(i.rubrique).toLowerCase()):'';if(i.rubrique&&!r)return {err:'Rubrique inconnue. Rubriques : '+R.join(', ')};
+return {t:'entree',m,d:dt,nat:ENAT.includes(i.nature)?i.nature:'Autre',o:String(i.provenance||'').slice(0,120),l:String(i.objet||'').slice(0,200),r:r||''}}
+if(nm=='proposer_paiement'){const q=String(i.section||'').toLowerCase(),si=st.S.findIndex(x=>x[1].toLowerCase()==q||x[1].toLowerCase().includes(q)||q.includes(x[1].toLowerCase()));if(si<0)return {err:'Section inconnue. Sections : '+st.S.map(x=>x[1]).join(', ')};
+const mo=moisX().find(x=>x.toLowerCase()==String(i.mois||'').toLowerCase());if(!mo)return {err:'Mois inconnu. Mois : '+moisX().join(', ')};
+return {t:'paiement',m,d:dt,si,mo,md:MODES.includes(i.mode)?i.mode:'Espèces'}}
+return {err:'Outil inconnu.'}}
+function iaTxt(p){const j=x=>fmt(x)+' GNF';if(p.t=='depense')return '📤 Dépense de '+j(p.m)+' — '+p.r+' — « '+p.l+' » — '+fd(p.d);
+if(p.t=='entree')return '➕ Entrée de '+j(p.m)+' — '+p.nat+(p.o?' de '+p.o:'')+(p.l?' — « '+p.l+' »':'')+' — '+(p.r||'non réparti')+' — '+fd(p.d);
+return '💰 Versement de '+j(p.m)+' — section '+st.S[p.si][1]+' — '+p.mo+' — '+p.md+' — '+fd(p.d)}
+function iaDo(id){const p=window.__iaP[id];if(!p||p.done||!isN())return;needPin(()=>{
+if(p.t=='depense'){const d={d:p.d,r:p.r,l:p.l,b:'',m:p.m,pj:'',u:newDU(),tk:rndTk()};st.D.push(d);save();pubVerif('bon',d);p.res='Bon '+d.u+' enregistré.'}
+else if(p.t=='entree'){const e={id:Date.now(),u:newEU(),d:p.d,m:p.m,nat:p.nat,o:p.o,l:p.l,r:p.r,md:'Espèces',ob:'Saisi avec l’assistant'};if(!st.E)st.E=[];st.E.push(e);save();p.res='Entrée '+e.u+' enregistrée.'}
+else{const g=p.m,v={id:(st.V.reduce((a,b)=>Math.max(a,b.id),0))+1,u:newU(p.si),t:Date.now(),d:p.d,si:p.si,mo:p.mo,mode:p.md,g,x:st.N.map(()=>0),ob:'Saisi avec l’assistant',sp:split(g).map((k,j)=>[st.Q[j][0],k])};v.tk=rndTk();st.V.push(v);save();pubVerif('recu',v);p.res='Reçu '+v.u+' enregistré.'}
+p.done=1;iaRender()})}
+function iaNo(id){const p=window.__iaP[id];if(p&&!p.done){p.done=2;p.res='Ignorée.';iaRender()}}
+function iaRender(){const b=$('#iab');if(!b)return;
+b.innerHTML=window.__iaH.map(h=>{if(h.k=='p'){const p=window.__iaP[h.id];return `<div class="card" style="margin:8px 0;border:2px solid #1b6e2e"><div style="font-size:14px">${esc(iaTxt(p))}</div>${p.done?`<div class="note" style="margin-top:6px">${p.done==1?'✅ ':'✖ '}${esc(p.res)}</div>`:`<div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="margin:0" onclick="iaDo('${h.id}')">✅ Enregistrer</button><button class="btn s" style="margin:0" onclick="iaNo('${h.id}')">Ignorer</button></div>`}</div>`}
+const u=h.k=='u';return `<div style="display:flex;justify-content:${u?'flex-end':'flex-start'};margin:6px 0"><div style="max-width:88%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;font-size:15px;${u?'background:#1b6e2e;color:#fff':'background:#eef3ee'}">${esc(h.t)}</div></div>`}).join('')+(window.__iaB?'<div class="note">⏳ L’assistant réfléchit…</div>':'');
+b.scrollTop=b.scrollHeight;window.scrollTo(0,document.body.scrollHeight)}
+function iaSys(){const D=dashData();return 'Tu es l’assistant du trésorier de l’association Ançar Dine National de Guinée (ADNG). Réponds toujours en français correct, court et simple, sans mots anglais. Montants en GNF avec des espaces entre les milliers. Date du jour : '+today()+'. Exercice : '+exL()+'. Solde en caisse : '+fmt(D.solde)+' GNF. Utilise l’outil « lire » pour obtenir les chiffres exacts, ne devine jamais. Pour enregistrer quelque chose, utilise les outils « proposer_… » : tu ne fais que proposer, c’est le trésorier qui confirme en appuyant sur le bouton. Ne dis jamais que c’est enregistré. Si une information manque (montant, section, mois…), pose une seule question courte.'}
+async function iaTok(){const f=await fbInit();if(!f||!f.auth.currentUser)throw 'Connectez-vous avec votre compte (pas le mode local) et vérifiez internet.';return f.auth.currentUser.getIdToken()}
+async function iaCall(){const tok=await iaTok(),r=await fetch(AIURL,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok},body:JSON.stringify({system:iaSys(),tools:IATOOLS,max_tokens:1200,messages:window.__iaM})});let j={};try{j=await r.json()}catch(e){}
+if(!r.ok){const E={role:'Cette fonction est réservée au trésorier général.',limite:'Trop de demandes cette heure. Réessayez plus tard.',cle:'La clé API n’est pas encore configurée dans Cloudflare.',auth:'Connexion refusée. Déconnectez-vous puis reconnectez-vous.'};throw E[j.e]||(j.error&&j.error.message)||'Erreur '+r.status}return j}
+async function iaSend(){if(!isN()||window.__iaB)return;const i=$('#iaq'),q=(i.value||'').trim();if(!q)return;i.value='';
+window.__iaH.push({k:'u',t:q});window.__iaM.push({role:'user',content:q});window.__iaB=true;iaRender();
+try{for(let n=0;n<6;n++){const j=await iaCall();window.__iaM.push({role:'assistant',content:j.content});
+const T=(j.content||[]).filter(c=>c.type=='text').map(c=>c.text).join('\n').trim(),U=(j.content||[]).filter(c=>c.type=='tool_use');
+if(T)window.__iaH.push({k:'a',t:T});if(!U.length)break;const R=[];
+U.forEach(u=>{let out;if(u.name=='lire')out=iaLire(u.input.sujet);else{const p=iaProp(u.name,u.input||{});if(p.err)out={erreur:p.err};else{const id='p'+Date.now()+Math.random().toString(36).slice(2,6);window.__iaP[id]=p;window.__iaH.push({k:'p',id});out={statut:'Proposition affichée. Elle n’est PAS enregistrée : le trésorier doit appuyer sur Enregistrer.'}}}
+R.push({type:'tool_result',tool_use_id:u.id,content:JSON.stringify(out)})});
+window.__iaM.push({role:'user',content:R});iaRender()}}
+catch(e){window.__iaH.push({k:'a',t:'⚠️ '+(typeof e=='string'?e:'Impossible de joindre l’assistant. Vérifiez internet.')});window.__iaM.pop()}
+if(window.__iaM.length>24)window.__iaM=window.__iaM.slice(-12);while(window.__iaM.length&&(window.__iaM[0].role!='user'||Array.isArray(window.__iaM[0].content)))window.__iaM.shift();
+window.__iaB=false;iaRender()}
+function iaNew(){window.__iaH=[];window.__iaM=[];go('ia')}
+V.ia=()=>`<div class="card"><h3>🤖 Assistant (Claude Haiku 5.5)</h3><p class="note">Demandez par exemple : « Quelles sections ont des arriérés ? », « Enregistre une dépense de 200 000 pour le carburant ». Rien n’est enregistré sans votre bouton ✅ et votre code.</p>
+<div id="iab" style="max-height:52vh;overflow:auto;padding:4px 0"></div>
+<div style="display:flex;gap:8px;margin-top:8px"><input id="iaq" placeholder="Votre demande…" style="margin:0" onkeydown="if(event.key=='Enter')iaSend()"><button class="btn" style="margin:0;width:auto;padding:0 18px" onclick="iaSend()">Envoyer</button></div>
+<div class="np" style="margin-top:8px"><button class="btn s" style="width:auto;padding:6px 12px" onclick="iaNew()">Nouvelle conversation</button></div></div>`;
 function regDel(i){if(!isN()||!confirm('Retirer cette carte de la liste ? (le compte reste actif tant que son mot de passe ne change pas)'))return;const k=st.K[i];st.K.splice(i,1);try{const a=JSON.parse(localStorage.getItem('adng_cards')||'{}');delete a[k.no];localStorage.setItem('adng_cards',JSON.stringify(a))}catch(e){}save();go('car')}
 async function cardMake(){if(!isN())return;const g=i=>($('#'+i).value||'').trim(),n=g('kn'),fn=g('kf'),s=g('ks'),id=g('ki').toLowerCase(),pw=$('#kw').value,pin=g('kc');
 if(!n||!id||!pw)return alert('Renseignez le nom, l’identifiant et le mot de passe.');if(!/^\d{6}$/.test(pin))return alert('Le code PIN doit comporter exactement 6 chiffres.');
